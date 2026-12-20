@@ -1,1387 +1,2425 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="EPYA - E Plus Youth Association, Muğla, Türkiye. Youth, environment and European cooperation.">
-<title>EPYA | E Plus Youth Association</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EPYA — E Plus Youth Association | Muğla, Türkiye</title>
+  <meta name="description" content="E Plus Youth Association (E Plus Gençlik Derneği) — Registered youth NGO in Muğla, Türkiye (EU Organisation ID: E10449847). Advancing sustainability, digital innovation, social inclusion, and Erasmus+ / ESC cooperation." />
 
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <!-- Typography: Instrument Serif, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-<style>
-:root {
- --bg:#172820;
- --bg2:#1d3026;
- --card:#263b2e;
- --card2:#304839;
- --green:#91b77b;
- --lime:#c5d99b;
- --gold:#c7b47d;
- --white:#eff4e9;
- --muted:#b1c0af;
- --border:rgba(215,235,210,.13);
-}
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS — ARCHITECTURAL DARK-EMERALD & WARM OFF-WHITE LIGHT
+       ========================================================================= */
+    :root {
+      --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:100px}
-body{
- background:var(--bg);
- color:var(--white);
- font-family:'DM Sans',sans-serif;
- line-height:1.7;
-}
-a{text-decoration:none;color:inherit}
-.container{width:min(1190px,92%);margin:auto}
-section{padding:88px 0}
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-xl: 22px;
+      --header-h: 72px;
+      --max-w: 1180px;
+    }
 
-/* TOP BAR */
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #070E0D;
+      --bg-alt: #0B1513;
+      --surface: #0F1C19;
+      --surface-hover: #142420;
+      --surface-inset: #0B1513;
+      --header-bg: rgba(7, 14, 13, 0.88);
+      --text: #F2F7F5;
+      --text-body: #CBD9D4;
+      --text-muted: #8FA89F;
+      --border: rgba(203, 217, 212, 0.14);
+      --border-strong: rgba(203, 217, 212, 0.28);
+      --accent: #34D399;
+      --accent-text: #6EE7B7;
+      --accent-soft: rgba(52, 211, 153, 0.12);
+      --accent-btn-bg: #10B981;
+      --accent-btn-hover: #34D399;
+      --accent-btn-text: #041F16;
+      --cta-gold-bg: #F59E0B;
+      --cta-gold-hover: #FBBF24;
+      --cta-gold-text: #1A1202;
+      --grid-line: rgba(203, 217, 212, 0.035);
+      --shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
+      --shadow-sm: 0 10px 28px rgba(0, 0, 0, 0.28);
+    }
 
-.topbar{
- background:#10251b;
- border-bottom:1px solid var(--border);
- padding:8px 0;
- color:#c6d5c2;
- font-size:11px;
-}
-.topbar .container{
- display:flex;
- justify-content:space-between;
- gap:15px;
- flex-wrap:wrap;
-}
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg: #F7F8F5;
+      --bg-alt: #EEF1EC;
+      --surface: #FFFFFF;
+      --surface-hover: #F3F6F2;
+      --surface-inset: #EFF3EE;
+      --header-bg: rgba(247, 248, 245, 0.92);
+      --text: #0C1E18;
+      --text-body: #253D34;
+      --text-muted: #4C655B;
+      --border: rgba(12, 30, 24, 0.13);
+      --border-strong: rgba(12, 30, 24, 0.25);
+      --accent: #047857;
+      --accent-text: #065F46;
+      --accent-soft: rgba(4, 120, 87, 0.09);
+      --accent-btn-bg: #065F46;
+      --accent-btn-hover: #047857;
+      --accent-btn-text: #FFFFFF;
+      --cta-gold-bg: #D97706;
+      --cta-gold-hover: #B45309;
+      --cta-gold-text: #FFFFFF;
+      --grid-line: rgba(12, 30, 24, 0.04);
+      --shadow: 0 16px 38px rgba(12, 30, 24, 0.08);
+      --shadow-sm: 0 8px 20px rgba(12, 30, 24, 0.06);
+    }
 
-/* NAVIGATION */
+    /* =========================================================================
+       2. RESET & EDITORIAL BASE TYPOGRAPHY
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-header{
- position:sticky;
- top:0;
- z-index:100;
- background:rgba(23,40,32,.97);
- backdrop-filter:blur(16px);
- border-bottom:1px solid var(--border);
-}
-.nav{
- min-height:90px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:20px;
-}
-.brand{
- display:flex;
- align-items:center;
- gap:13px;
- flex-shrink:0;
-}
-.logo{
- width:62px;
- height:62px;
- border-radius:18px;
- display:flex;
- align-items:center;
- justify-content:center;
- background:linear-gradient(145deg,#d5e8a9,#83ad79);
- border:1px solid rgba(255,255,255,.3);
- box-shadow:0 7px 25px rgba(0,0,0,.23);
- position:relative;
-}
-.logo:after{
- content:"";
- position:absolute;
- width:9px;
- height:9px;
- background:#d1b978;
- border-radius:50%;
- top:6px;
- right:7px;
-}
-.logo span{
- color:#183b29;
- font-family:Manrope;
- font-weight:800;
- font-size:29px;
- letter-spacing:-3px;
-}
-.brand-name{
- font-family:Manrope;
- font-size:16px;
- line-height:1.2;
- font-weight:800;
- letter-spacing:-.4px;
-}
-.brand-name small{
- display:block;
- font-size:10px;
- color:var(--green);
- letter-spacing:1.5px;
- margin-top:6px;
-}
-nav{
- display:flex;
- align-items:center;
- justify-content:flex-end;
- gap:18px;
- white-space:nowrap;
-}
-nav a{
- font-size:11px;
- font-weight:700;
- color:#c2d0c0;
- transition:.2s;
-}
-nav a:hover{color:var(--lime)}
-.pif-nav{
- padding:10px 12px;
- border:1px solid #78976e;
- border-radius:8px;
- color:var(--lime);
-}
-.nav-partner{
- background:linear-gradient(120deg,#b6d58e,#d2d99e);
- color:#193b29;
- padding:12px 17px;
- border-radius:8px;
- font-weight:800;
-}
-.menu-btn{
- display:none;
- padding:9px 13px;
- background:var(--card);
- border:1px solid var(--border);
- color:white;
- border-radius:8px;
- font-size:20px;
-}
+    html { scroll-behavior: smooth; }
 
-/* HERO */
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.22s ease, color 0.22s ease;
+    }
 
-.hero{
- min-height:650px;
- display:flex;
- align-items:center;
- background:
- linear-gradient(90deg,rgba(12,31,22,.96),rgba(14,43,28,.78),rgba(15,44,29,.55)),
- url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=2000&q=85');
- background-position:center;
- background-size:cover;
- position:relative;
- overflow:hidden;
-}
-.hero:after{
- content:"";
- position:absolute;
- width:480px;
- height:480px;
- right:-150px;
- bottom:-260px;
- border:1px solid rgba(200,224,160,.2);
- border-radius:50%;
- box-shadow:0 0 0 45px rgba(200,224,160,.04),
- 0 0 0 90px rgba(200,224,160,.025);
-}
-.hero-grid{
- display:grid;
- grid-template-columns:1.15fr .85fr;
- align-items:center;
- gap:50px;
- padding:85px 0;
- position:relative;
- z-index:2;
-}
-.hero-label{
- display:inline-flex;
- align-items:center;
- gap:9px;
- border:1px solid rgba(255,255,255,.2);
- background:rgba(255,255,255,.08);
- padding:8px 14px;
- border-radius:8px;
- font-size:12px;
- margin-bottom:25px;
-}
-.eyebrow,.kicker{
- color:var(--lime);
- font-size:11px;
- font-weight:800;
- letter-spacing:2.5px;
- text-transform:uppercase;
- margin-bottom:14px;
-}
-.hero h1{
- font-family:Manrope;
- font-size:clamp(44px,5.5vw,67px);
- line-height:1.13;
- letter-spacing:-2.5px;
- margin-bottom:23px;
-}
-.hero h1 span{color:var(--lime)}
-.hero p{
- color:#c9d7c5;
- font-size:14px;
- max-width:620px;
- margin-bottom:29px;
-}
-.hero-buttons{display:flex;gap:12px;flex-wrap:wrap}
-.btn{
- display:inline-flex;
- align-items:center;
- justify-content:center;
- padding:13px 20px;
- border-radius:8px;
- font-size:12px;
- font-weight:800;
- transition:.2s;
-}
-.btn:hover{transform:translateY(-3px)}
-.btn-main{background:var(--lime);color:#183a29}
-.btn-outline{border:1px solid rgba(255,255,255,.4);color:white}
-.hero-note{font-size:11px;color:#b5c8b4;margin-top:24px}
-.hero-art{
- min-height:350px;
- display:grid;
- place-items:center;
- position:relative;
-}
-.globe-box{
- width:290px;
- height:290px;
- border-radius:50%;
- display:grid;
- place-items:center;
- background:linear-gradient(145deg,#557d50,#b0d18b);
- border:9px solid rgba(255,255,255,.14);
- box-shadow:0 25px 75px rgba(0,0,0,.4);
- position:relative;
-}
-.globe-box:before{
- content:"";
- position:absolute;
- inset:-26px;
- border:1px solid rgba(204,222,160,.35);
- border-radius:50%;
-}
-.globe-box span{font-size:130px}
-.float-card{
- position:absolute;
- background:#263d2f;
- border:1px solid var(--border);
- padding:12px 17px;
- border-radius:10px;
- box-shadow:0 10px 30px rgba(0,0,0,.2);
- font-size:11px;
- font-weight:800;
-}
-.float-one{top:30px;left:0}
-.float-two{bottom:30px;right:0}
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+    button { cursor: pointer; border: none; background: none; color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* INFO */
+    .mono { font-family: var(--font-mono); }
 
-.stats{background:#20372a;border-block:1px solid var(--border)}
-.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);padding:24px 0}
-.stat{padding:8px 24px;border-right:1px solid var(--border)}
-.stat:first-child{padding-left:0}
-.stat:last-child{border:0}
-.stat strong{display:block;color:var(--lime);font-family:Manrope;font-size:16px}
-.stat span{font-size:11px;color:var(--muted)}
+    .serif-accent {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent-text);
+      display: inline-block;
+      padding-right: 0.06em;
+    }
 
-/* GENERAL */
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
 
-.section-title{
- font-family:Manrope;
- font-size:38px;
- line-height:1.2;
- letter-spacing:-1.2px;
- margin-bottom:17px;
-}
-.section-desc{
- color:var(--muted);
- font-size:13px;
- max-width:700px;
- margin-bottom:35px;
-}
+    /* Inline Flag Pair */
+    .flag-pair {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      line-height: 0;
+    }
+    .flag-svg {
+      display: block;
+      border-radius: 2px;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18);
+    }
 
-/* ABOUT */
+    /* =========================================================================
+       3. STICKY HEADER (72px, Crisp Hairline)
+       ========================================================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--header-h);
+      background: var(--header-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
 
-.about-grid{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:60px;
- align-items:center;
-}
-.about-image{
- min-height:420px;
- border-radius:17px;
- background:url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1000&q=85') center/cover;
- border:1px solid var(--border);
- position:relative;
-}
-.image-caption{
- position:absolute;
- bottom:20px;
- left:20px;
- right:20px;
- background:rgba(20,43,30,.92);
- padding:17px;
- border-radius:10px;
-}
-.image-caption strong{display:block;color:var(--lime)}
-.image-caption span{font-size:11px;color:#c4d1c1}
-.about-text p{color:var(--muted);font-size:13px;margin-bottom:15px}
-.check-list{list-style:none;margin-top:20px}
-.check-list li{padding:6px 0;font-size:12px;font-weight:600}
-.check-list li:before{content:"✦";color:var(--lime);margin-right:12px}
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
 
-/* FOCUS */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      flex-shrink: 0;
+    }
 
-.focus{background:#1d3026;border-block:1px solid var(--border)}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-.card{
- background:linear-gradient(145deg,#2a4234,#23382d);
- border:1px solid var(--border);
- border-radius:13px;
- padding:26px;
- transition:.25s;
-}
-.card:hover{transform:translateY(-5px);border-color:#91aa79}
-.card-icon{
- width:48px;height:48px;
- background:#354f3a;
- border-radius:11px;
- display:grid;place-items:center;
- font-size:23px;margin-bottom:18px;
-}
-.card h3{font-family:Manrope;font-size:16px;margin-bottom:9px}
-.card p{font-size:12px;color:var(--muted)}
-.card-tag{display:inline-block;margin-top:16px;font-size:9px;color:var(--lime);letter-spacing:1px;font-weight:800}
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: var(--accent-btn-bg);
+      color: var(--accent-btn-text);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: -0.02em;
+    }
 
-/* ERASMUS */
+    .brand-meta { display: flex; flex-direction: column; line-height: 1.05; }
+    .brand-title { font-size: 15px; font-weight: 800; letter-spacing: 0.04em; color: var(--text); }
+    .brand-sub { font-size: 9.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-top: 2px; }
 
-.erasmus-intro{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:45px;
- align-items:center;
- margin-bottom:40px;
-}
-.erasmus-intro p{font-size:13px;color:var(--muted)}
-.erasmus-definition{
- background:#263d2f;
- border:1px solid var(--border);
- padding:25px;
- border-radius:13px;
-}
-.erasmus-definition strong{color:var(--lime);font-size:17px;display:block;margin-bottom:10px}
-.erasmus-definition p{font-size:12px;color:var(--muted)}
-.program-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.program{
- background:#22392c;
- border:1px solid var(--border);
- padding:23px;
- border-radius:12px;
- display:flex;
- gap:17px;
-}
-.program-code{
- min-width:65px;height:54px;
- background:#3a573d;color:var(--lime);
- display:grid;place-items:center;
- border-radius:9px;font-weight:800;
-}
-.program h3{font-family:Manrope;font-size:15px;margin-bottom:7px}
-.program p{font-size:11px;color:var(--muted)}
-.program-label{display:block;font-size:9px;color:var(--lime);font-weight:800;letter-spacing:1px;margin-top:9px}
-.esc-box{
- margin-top:23px;
- padding:27px;
- border-radius:13px;
- background:linear-gradient(110deg,#304a36,#263b2c);
- border:1px solid #5b7752;
- display:grid;
- grid-template-columns:65px 1fr;
- gap:20px;
- align-items:center;
-}
-.esc-icon{
- width:62px;height:62px;
- border-radius:13px;
- display:grid;place-items:center;
- background:#476344;font-size:29px;
-}
-.esc-box h3{font-size:19px;color:var(--lime);margin-bottom:8px}
-.esc-box p{font-size:12px;color:#c1d0be}
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      height: 100%;
+    }
 
-/* MUGLA */
+    .nav-link {
+      position: relative;
+      height: 100%;
+      display: inline-flex;
+      align-items: center;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: color 0.18s ease;
+      white-space: nowrap;
+    }
 
-.mugla{
- background:#20382b;
- border-block:1px solid var(--border);
-}
-.mugla-grid{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:50px;
- align-items:center;
-}
-.mugla p{font-size:13px;color:#bdcbb9;margin-bottom:14px}
-.mugla-photo{
- min-height:420px;
- border-radius:17px;
- border:1px solid var(--border);
- background:
- linear-gradient(0deg,rgba(12,34,23,.12),transparent),
- url('https://cdn.goturkiye.com/aegean-v2/8-icerik-gorseli-i.jpg') center/cover;
- position:relative;
-}
-.photo-caption{
- position:absolute;
- bottom:17px;
- left:17px;
- right:17px;
- padding:14px 17px;
- background:rgba(18,43,29,.9);
- border-radius:9px;
-}
-.photo-caption strong{display:block;color:var(--lime);font-size:14px}
-.photo-caption span{font-size:10px;color:#d1dfce}
-.mugla-points{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:10px;
- margin-top:20px;
-}
-.mugla-points div{
- background:#2a4534;
- border:1px solid var(--border);
- padding:13px;
- border-radius:8px;
- font-size:11px;
- font-weight:700;
-}
+    .nav-link:hover, .nav-link.active { color: var(--text); }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: -1px;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transition: transform 0.2s ease;
+    }
+    .nav-link.active::after { transform: scaleX(1); }
 
-/* PRESIDENT */
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
 
-.president-grid{
- display:grid;
- grid-template-columns:.7fr 1.3fr;
- gap:50px;
- align-items:center;
-}
-.president-card{
- min-height:330px;
- background:linear-gradient(145deg,#304d37,#253a2d);
- border:1px solid var(--border);
- border-radius:16px;
- display:grid;place-items:center;
- text-align:center;padding:25px;
-}
-.president-avatar{
- width:110px;height:110px;
- border-radius:50%;
- background:linear-gradient(145deg,#c9dd99,#7ea775);
- display:grid;place-items:center;
- color:#173b28;font-size:34px;font-weight:800;
- margin:0 auto 17px;
- border:5px solid rgba(255,255,255,.15);
-}
-.president-card h3{font-size:20px;color:var(--lime)}
-.president-card p{font-size:12px;color:#c0d0bd}
-.president-content p{font-size:13px;color:var(--muted);margin-bottom:14px}
-.president-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:19px}
-.president-tags span{
- background:#2b4533;
- border:1px solid var(--border);
- color:var(--lime);
- border-radius:25px;
- padding:8px 11px;
- font-size:10px;font-weight:700;
-}
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+    .theme-btn:hover { background: var(--surface-hover); border-color: var(--accent); }
 
-/* PARTNERSHIP CONTACT PAGE */
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 15px;
+      border-radius: var(--radius-sm);
+      background: var(--cta-gold-bg);
+      color: var(--cta-gold-text);
+      font-size: 13px;
+      font-weight: 700;
+      transition: background-color 0.18s ease, transform 0.18s ease;
+      white-space: nowrap;
+    }
+    .btn-gold:hover { background: var(--cta-gold-hover); transform: translateY(-1px); }
 
-.contact{
- background:
- linear-gradient(120deg,rgba(13,34,23,.96),rgba(29,54,37,.95)),
- url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1600&q=80') center/cover;
- border-top:1px solid var(--border);
- position:relative;
-}
-.contact-heading{text-align:center;max-width:750px;margin:0 auto 42px}
-.contact-heading .section-title{font-size:42px}
-.contact-heading p{font-size:13px;color:var(--muted)}
-.contact-layout{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:25px;
- align-items:stretch;
-}
-.contact-message{
- padding:35px;
- border:1px solid var(--border);
- border-radius:15px;
- background:rgba(35,58,43,.88);
-}
-.contact-message h3{font-size:22px;color:var(--lime);margin-bottom:13px}
-.contact-message p{font-size:13px;color:#c0cfbd;margin-bottom:15px}
-.contact-message .invite{
- margin-top:25px;
- padding:16px;
- border-left:3px solid var(--lime);
- background:rgba(255,255,255,.045);
- font-size:12px;
- color:#dce7d8;
-}
-.contact-cards{display:grid;gap:12px}
-.contact-card{
- display:flex;
- align-items:center;
- gap:17px;
- padding:19px;
- border-radius:12px;
- border:1px solid var(--border);
- background:#263d2f;
- transition:.2s;
-}
-.contact-card:hover{
- transform:translateX(5px);
- border-color:var(--green);
- background:#304b38;
-}
-.contact-icon{
- width:49px;height:49px;
- flex-shrink:0;
- display:grid;place-items:center;
- background:#3b5840;
- border-radius:12px;
- color:var(--lime);
-}
-.contact-icon svg{width:23px;height:23px;fill:currentColor}
-.contact-card strong{display:block;font-size:13px;color:#eff4e9}
-.contact-card small{display:block;font-size:11px;color:#afc0ad;overflow-wrap:anywhere}
-.contact-arrow{margin-left:auto;color:var(--lime);font-size:20px}
-.location-card{
- margin-top:12px;
- padding:20px;
- background:#263d2f;
- border:1px solid var(--border);
- border-radius:12px;
- display:flex;gap:15px;align-items:center;
-}
-.location-card .location-icon{font-size:25px}
-.location-card strong{display:block;font-size:13px;color:var(--lime)}
-.location-card span{font-size:11px;color:#b9c9b6}
-.contact-bottom{
- text-align:center;
- margin-top:30px;
- color:#c5d3c1;
- font-size:11px;
-}
+    .mobile-toggle {
+      display: none;
+      width: 38px; height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      place-items: center;
+    }
 
-/* FOOTER */
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: var(--header-h); left: 0; right: 0;
+      z-index: 99;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border-strong);
+      box-shadow: var(--shadow);
+      padding: 16px 24px 24px;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a { padding: 12px 14px; border-radius: var(--radius-sm); font-size: 15px; font-weight: 600; color: var(--text-body); }
+    .mobile-drawer a.active { background: var(--accent-soft); color: var(--accent-text); }
 
-footer{background:#10251b;padding:48px 0 20px}
-.footer-grid{
- display:grid;
- grid-template-columns:1.3fr .7fr 1fr;
- gap:35px;
- padding-bottom:30px;
-}
-.footer-title{font-family:Manrope;font-size:20px;font-weight:800;margin-bottom:12px}
-.footer-grid p{font-size:12px;color:#9eaf9c}
-footer h4{color:var(--lime);font-size:13px;margin-bottom:14px}
-.footer-links{display:grid;gap:9px;font-size:12px;color:#b4c3b0}
-.footer-links a:hover{color:var(--lime)}
-.social-footer{display:flex;gap:12px;margin-top:16px}
-.social-footer a{
- border:1px solid var(--border);
- width:37px;height:37px;
- display:grid;place-items:center;
- border-radius:9px;
- color:var(--lime);
- font-size:13px;
-}
-.copyright{
- border-top:1px solid var(--border);
- padding-top:19px;
- display:flex;justify-content:space-between;
- gap:15px;flex-wrap:wrap;
- font-size:10px;color:#8fa28d;
-}
+    /* =========================================================================
+       4. SHARED OPEN EDITORIAL PRIMITIVES (NO BOX SOUP)
+       ========================================================================= */
+    .page-view {
+      display: none;
+      padding: 52px 0 88px;
+      animation: fadeUp 0.25s ease;
+    }
+    .page-view.active { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-/* MOBILE */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+      margin-bottom: 16px;
+    }
 
-@media(max-width:1050px){
- nav{gap:10px}
- nav a{font-size:10px}
-}
-@media(max-width:800px){
- .menu-btn{display:block}
- .nav{min-height:78px}
- nav{
-  display:none;
-  position:absolute;
-  top:78px;left:0;right:0;
-  background:#172820;
-  padding:20px 5%;
-  flex-direction:column;
-  align-items:stretch;
-  border-bottom:1px solid var(--border);
- }
- nav.open{display:flex}
- nav a{font-size:13px;padding:8px}
- .hero-grid,.about-grid,.mugla-grid,.president-grid,.erasmus-intro,.contact-layout{
-  grid-template-columns:1fr;
- }
- .hero-grid{padding:70px 0}
- .hero-art{min-height:280px}
- .globe-box{width:230px;height:230px}
- .globe-box span{font-size:105px}
- .cards{grid-template-columns:repeat(2,1fr)}
- .program-grid{grid-template-columns:1fr}
- .footer-grid{grid-template-columns:1fr}
-}
-@media(max-width:520px){
- section{padding:65px 0}
- .hero h1{font-size:42px}
- .cards,.stats-grid{grid-template-columns:1fr}
- .stat{border:0;border-bottom:1px solid var(--border);padding:14px 0}
- .stat:last-child{border:0}
- .section-title,.contact-heading .section-title{font-size:30px}
- .mugla-photo{min-height:300px}
- .contact-message{padding:24px}
- .esc-box{grid-template-columns:1fr}
- .copyright{display:grid}
- .brand-name{font-size:13px}
- .logo{width:53px;height:53px}
-}
-</style>
+    .page-header {
+      max-width: 760px;
+      margin-bottom: 44px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .page-title {
+      font-size: clamp(2rem, 3.8vw, 3.1rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .page-lead {
+      font-size: 17px;
+      color: var(--text-body);
+      line-height: 1.65;
+    }
+
+    .prose {
+      font-size: 15.5px;
+      line-height: 1.78;
+      color: var(--text-body);
+    }
+    .prose + .prose { margin-top: 16px; }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 44px;
+      padding: 0 22px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-btn-bg);
+      color: var(--accent-btn-text);
+      font-size: 14px;
+      font-weight: 700;
+      transition: background-color 0.18s ease, transform 0.18s ease;
+    }
+    .btn-primary:hover { background: var(--accent-btn-hover); transform: translateY(-1px); }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 44px;
+      padding: 0 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+    .btn-outline:hover { background: var(--surface-hover); border-color: var(--accent); }
+
+    .pill-code {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      white-space: nowrap;
+    }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--accent-text);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.18s ease;
+    }
+    .text-link:hover { border-bottom-color: var(--accent); }
+
+    /* Open Hairline Grids */
+    .open-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+    .open-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+    .open-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+
+    /* Open Key-Value Rows (No Outer Box) */
+    .kv-list { border-top: 1px solid var(--border); }
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14.5px;
+    }
+    .kv-key { color: var(--text-muted); font-weight: 500; flex-shrink: 0; }
+    .kv-val { color: var(--text); font-weight: 600; text-align: right; }
+
+    /* Top-Accent Open Item (No 4-sided Box) */
+    .top-line-item {
+      border-top: 2px solid var(--accent);
+      padding-top: 18px;
+    }
+    .top-line-item-subtle {
+      border-top: 1px solid var(--border-strong);
+      padding-top: 16px;
+    }
+
+    /* Pull-Quote (Left vertical accent line ONLY) */
+    .pull-quote {
+      border-left: 3px solid var(--accent);
+      padding: 6px 0 6px 22px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 22px;
+      line-height: 1.45;
+      color: var(--text);
+      margin-top: 24px;
+    }
+
+    /* =========================================================================
+       5. PHOTO FRAMES (Clean Editorial Containers with Discreet Upload Controls)
+       ========================================================================= */
+    .photo-frame {
+      position: relative;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-inset);
+      box-shadow: var(--shadow);
+    }
+    .photo-frame.ratio-4-3 { aspect-ratio: 4 / 3; }
+    .photo-frame.ratio-16-9 { aspect-ratio: 16 / 9; }
+
+    .photo-frame img {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 28%;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+      display: block;
+    }
+    .photo-frame img.loaded { opacity: 1; }
+
+    .photo-fallback-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      display: block;
+    }
+
+    .photo-badge {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: rgba(7, 14, 13, 0.80);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #F2F7F5;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .photo-tools {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      opacity: 0.78;
+      transition: opacity 0.2s ease;
+    }
+    .photo-frame:hover .photo-tools { opacity: 1; }
+
+    .photo-tool-btn {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(7, 14, 13, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(6px);
+      color: #F2F7F5;
+      font-size: 11px;
+      font-weight: 600;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+    .photo-tool-btn:hover { background: #10B981; color: #041F16; border-color: #10B981; }
+
+    /* =========================================================================
+       6. PAGE-SPECIFIC LAYOUTS
+       ========================================================================= */
+    /* #home */
+    .hero-grid-bg {
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 52px 52px;
+    }
+    .hero-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+      gap: 48px;
+      align-items: center;
+    }
+    .hero-title {
+      font-size: clamp(2.45rem, 4.6vw, 4rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+    .hero-lead {
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--text-body);
+      max-width: 520px;
+      margin-bottom: 28px;
+    }
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 56px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+    .metric-val { font-family: var(--font-mono); font-size: 19px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+    .metric-lbl { font-size: 13px; color: var(--text-muted); }
+
+    /* #focus orbital hub */
+    .orbital-wrap {
+      margin: 0 auto 48px;
+      max-width: 900px;
+    }
+    .pillar-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 48px;
+      row-gap: 0;
+    }
+    .pillar-row {
+      padding: 26px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+    .pillar-num {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-text);
+      padding-top: 4px;
+      flex-shrink: 0;
+    }
+
+    /* #programs open horizontal track rows */
+    .track-list { border-top: 1px solid var(--border); margin-top: 36px; }
+    .track-row {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: 24px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+    }
+
+    /* Clean single CTA band */
+    .cta-band {
+      margin-top: 48px;
+      padding: 32px 36px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    /* #president monogram & timeline (ZERO boxes) */
+    .president-top {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 48px;
+      align-items: start;
+      margin-bottom: 52px;
+    }
+    .monogram-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+    .monogram-circle {
+      position: relative;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 74px;
+      color: var(--accent-text);
+    }
+    .monogram-circle img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+    .monogram-circle img.loaded { display: block; }
+    .portrait-upload-btn {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(7, 14, 13, 0.80);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #F2F7F5;
+      font-size: 10.5px;
+      font-weight: 600;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      white-space: nowrap;
+    }
+    .monogram-circle:hover .portrait-upload-btn,
+    .monogram-circle:focus-within .portrait-upload-btn { opacity: 1; }
+
+    .timeline {
+      border-left: 1px solid var(--border-strong);
+      padding-left: 28px;
+      margin-left: 6px;
+      display: grid;
+      gap: 32px;
+    }
+    .timeline-item { position: relative; }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -33.5px;
+      top: 7px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg);
+    }
+
+    /* #partner form panel (THE one subtle bordered form panel) */
+    .form-panel {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: span 2; }
+    .field label { font-size: 12.5px; font-weight: 600; color: var(--text-body); }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      font-size: 14px;
+      transition: border-color 0.18s ease;
+    }
+    .field input::placeholder, .field textarea::placeholder { color: var(--text-muted); }
+    .field select option { background-color: var(--surface); color: var(--text); }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--accent); }
+    .field textarea { min-height: 118px; resize: vertical; }
+
+    .confirm-inline {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-left: 3px solid var(--accent);
+      background: var(--accent-soft);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      gap: 10px;
+      flex-direction: column;
+    }
+    .confirm-inline.show { display: flex; }
+
+    /* =========================================================================
+       7. MINIMAL FOOTER
+       ========================================================================= */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      background: var(--bg-alt);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .footer-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+    .footer-nav a:hover { color: var(--accent-text); }
+
+    /* =========================================================================
+       8. EXECUTIVE 2-PAGE PIF BROCHURE PREVIEW MODAL
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background: rgba(4, 10, 9, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-dialog {
+      width: 100%;
+      max-width: 860px;
+      max-height: 92vh;
+      border-radius: var(--radius-xl);
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-head {
+      padding: 15px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-inset);
+    }
+    .modal-body {
+      padding: 24px;
+      overflow-y: auto;
+      display: grid;
+      gap: 24px;
+      background: var(--bg-alt);
+    }
+    .pif-sheet {
+      background: #FFFFFF;
+      color: #182420;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid rgba(12, 30, 24, 0.16);
+      font-size: 11.8px;
+      line-height: 1.5;
+    }
+    .pif-hero-band {
+      background: #0B3023;
+      color: #F2F7F5;
+      padding: 22px 26px;
+      border-bottom: 3px solid #D9A01C;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .pif-ribbon {
+      background: #0B3023;
+      color: #F2F7F5;
+      padding: 12px 26px;
+      border-bottom: 2.5px solid #D9A01C;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .pif-content { padding: 20px 26px; display: grid; gap: 16px; }
+    .pif-sec-h {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #0B3023;
+      border-bottom: 1.5px solid #D0DDD6;
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+    }
+    .pif-tbl { width: 100%; border-collapse: collapse; font-size: 11.2px; }
+    .pif-tbl td, .pif-tbl th { padding: 6px 9px; border-bottom: 1px solid #D0DDD6; text-align: left; vertical-align: top; }
+    .pif-tbl tr:nth-child(odd) td { background: #F1F7F4; }
+    .pif-tbl td:first-child { font-weight: 700; color: #0B3023; width: 32%; }
+    .pif-tbl th { background: #0B3023; color: #FFFFFF; font-weight: 700; }
+    .pif-tbl a { color: #15803D; font-weight: 600; text-decoration: underline; }
+    .pif-foot {
+      padding: 9px 26px;
+      background: #F1F7F4;
+      border-top: 1px solid #D0DDD6;
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: #51635C;
+    }
+    .modal-foot {
+      padding: 14px 22px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-inset);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 20px; bottom: 20px;
+      z-index: 999;
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--accent);
+      box-shadow: var(--shadow);
+      font-size: 13.5px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* =========================================================================
+       9. RESPONSIVE & PRINT RULES
+       ========================================================================= */
+    @media (max-width: 1024px) {
+      .main-nav { display: none; }
+      .mobile-toggle { display: grid; }
+      .hero-layout, .president-top { grid-template-columns: 1fr; gap: 32px; }
+      .open-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      .container { padding: 0 18px; }
+      .open-2, .open-3, .open-4, .pillar-list, .form-grid, .track-row, .hero-metrics { grid-template-columns: 1fr; }
+      .field.full { grid-column: span 1; }
+      .track-row { gap: 10px; }
+      .theme-label, .btn-gold-text, .brand-sub { display: none; }
+      .page-view { padding: 36px 0 64px; }
+      .cta-band { padding: 24px; }
+      .form-panel { padding: 22px; }
+      .kv-row { flex-direction: column; gap: 4px; }
+      .kv-val { text-align: left; }
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #pifModal, #pifModal .modal-body, #pifModal .modal-body * { visibility: visible; }
+      #pifModal { position: static; background: #fff; padding: 0; display: block !important; }
+      .modal-dialog { max-height: none; border: none; box-shadow: none; }
+      .modal-head, .modal-foot { display: none !important; }
+      .modal-body { padding: 0; background: #fff; gap: 0; }
+      .pif-sheet { break-after: page; border: none; border-radius: 0; }
+    }
+  </style>
 </head>
-
 <body>
 
-<div class="topbar">
- <div class="container">
-  <span>🇹🇷 Muğla, Türkiye | E Plus Gençlik Derneği</span>
-  <span>EPYA • Youth • Environment • European Cooperation</span>
- </div>
-</div>
+  <!-- Hidden file inputs for discreet persistent localStorage photo uploads -->
+  <input id="homeUploadInput" type="file" accept="image/*" hidden />
+  <input id="programsUploadInput" type="file" accept="image/*" hidden />
+  <input id="portraitUploadInput" type="file" accept="image/*" hidden />
 
-<header>
- <div class="container nav">
+  <!-- =========================================================================
+       STICKY TOP HEADER
+       ========================================================================= -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="#home" class="brand" data-route="home" aria-label="EPYA Home">
+        <div class="brand-mark">E+</div>
+        <div class="brand-meta">
+          <span class="brand-title">EPYA</span>
+          <span class="brand-sub">E Plus Youth Association</span>
+        </div>
+      </a>
 
-  <a href="#home" class="brand">
-   <div class="logo"><span>EPYA</span></div>
-   <div class="brand-name">
-    E PLUS YOUTH ASSOCIATION
-    <small>EPYA · E PLUS GENÇLİK DERNEĞİ</small>
-   </div>
-  </a>
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active" data-route="home">Home</a>
+        <a href="#about" class="nav-link" data-route="about">About</a>
+        <a href="#focus" class="nav-link" data-route="focus">Our Focus</a>
+        <a href="#programs" class="nav-link" data-route="programs">Programs</a>
+        <a href="#mugla" class="nav-link" data-route="mugla">Muğla</a>
+        <a href="#president" class="nav-link" data-route="president">President</a>
+        <a href="#partner" class="nav-link" data-route="partner">Partner</a>
+      </nav>
 
-  <button class="menu-btn" aria-label="Open menu"
-  onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+      <div class="header-actions">
+        <button id="themeToggle" class="theme-btn" type="button" aria-label="Switch color theme">
+          <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+          <span id="themeLabel" class="theme-label">Light</span>
+        </button>
 
-  <nav>
-   <a href="#about">About</a>
-   <a href="#focus">Our Focus</a>
-   <a href="#erasmus">Erasmus+</a>
-   <a href="#mugla">Muğla</a>
-   <a href="#president">President</a>
-   <a href="#" class="pif-nav" onclick="downloadPIF(event)">↓ Download PIF</a>
-   <a href="#contact" class="nav-partner">Partner With Us ↗</a>
+        <button class="btn-gold" type="button" data-download-pif aria-label="Download PIF PDF">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span class="btn-gold-text">Download PIF</span>
+        </button>
+
+        <button id="mobileToggle" class="mobile-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile Navigation">
+    <a href="#home" data-route="home">Home</a>
+    <a href="#about" data-route="about">About</a>
+    <a href="#focus" data-route="focus">Our Focus</a>
+    <a href="#programs" data-route="programs">Programs</a>
+    <a href="#mugla" data-route="mugla">Muğla</a>
+    <a href="#president" data-route="president">President</a>
+    <a href="#partner" data-route="partner">Partner</a>
   </nav>
 
- </div>
-</header>
-
-<main>
-
-<!-- HOME -->
-
-<section class="hero" id="home">
- <div class="container hero-grid">
-
-  <div>
-   <div class="hero-label">🇹🇷 Proudly Based in Türkiye</div>
-   <div class="eyebrow">EPYA · Youth · Environment · Europe</div>
-
-   <h1>Empowering Youth.<br>Building a <span>Greener Future.</span></h1>
-
-   <p>
-    E Plus Youth Association (EPYA) is a non-profit youth
-    association based in Muğla, Türkiye. We connect young people
-    through environmental sustainability, international cooperation,
-    non-formal education and Erasmus+ opportunities.
-   </p>
-
-   <div class="hero-buttons">
-    <a href="#about" class="btn btn-main">Discover EPYA ↗</a>
-    <a href="#contact" class="btn btn-outline">Become a Partner</a>
-   </div>
-
-   <div class="hero-note">
-    Erasmus+ · European Solidarity Corps · Sustainable Development
-   </div>
-  </div>
-
-  <div class="hero-art">
-   <div class="globe-box"><span>🌍</span></div>
-   <div class="float-card float-one">🌱 Think Green</div>
-   <div class="float-card float-two">🤝 Act Together</div>
-  </div>
-
- </div>
-</section>
-
-<div class="stats">
- <div class="container stats-grid">
-  <div class="stat">
-   <strong>🇹🇷 Muğla, Türkiye</strong>
-   <span>Our local home and community</span>
-  </div>
-  <div class="stat">
-   <strong>EPYA</strong>
-   <span>E Plus Youth Association</span>
-  </div>
-  <div class="stat">
-   <strong>Erasmus+ & ESC</strong>
-   <span>European learning and cooperation</span>
-  </div>
- </div>
-</div>
-
-<!-- ABOUT -->
-
-<section id="about">
- <div class="container about-grid">
-
-  <div class="about-image">
-   <div class="image-caption">
-    <strong>Small Actions. Meaningful Change.</strong>
-    <span>Creating a sustainable future through youth participation.</span>
-   </div>
-  </div>
-
-  <div class="about-text">
-   <div class="kicker">Who We Are · EPYA</div>
-   <h2 class="section-title">A Local Association with a European Vision.</h2>
-
-   <p>
-    E Plus Youth Association (EPYA), legally registered as
-    E Plus Gençlik Derneği, is a non-profit youth association
-    based in Muğla, Türkiye.
-   </p>
-   <p>
-    Our mission is to empower young people, encourage environmental
-    responsibility and create opportunities for international
-    learning, cooperation and community development.
-   </p>
-   <p>
-    We believe young people are important contributors to a more
-    inclusive, sustainable and environmentally responsible society.
-   </p>
-
-   <ul class="check-list">
-    <li>Youth empowerment and community engagement</li>
-    <li>Environmental sustainability</li>
-    <li>International cooperation and intercultural dialogue</li>
-    <li>Non-formal education and lifelong learning</li>
-    <li>Social inclusion and active citizenship</li>
-   </ul>
-  </div>
-
- </div>
-</section>
-
-<!-- FOCUS -->
-
-<section class="focus" id="focus">
- <div class="container">
-  <div class="kicker">Our Mission · EPYA</div>
-  <h2 class="section-title">Our Areas of Focus</h2>
-  <p class="section-desc">
-   We work to create positive change through environmental awareness,
-   youth participation, digital development and international cooperation.
-  </p>
-
-  <div class="cards">
-
-   <article class="card">
-    <div class="card-icon">🌿</div>
-    <h3>Green Environment</h3>
-    <p>Promoting environmental protection, biodiversity, green awareness and responsible lifestyles.</p>
-    <span class="card-tag">ENVIRONMENTAL ACTION</span>
-   </article>
-
-   <article class="card">
-    <div class="card-icon">♻️</div>
-    <h3>Circular Economy</h3>
-    <p>Encouraging recycling, reuse, waste reduction and sustainable consumption.</p>
-    <span class="card-tag">SUSTAINABLE LIVING</span>
-   </article>
-
-   <article class="card">
-    <div class="card-icon">🌍</div>
-    <h3>International Cooperation</h3>
-    <p>Connecting young people and organisations through European programmes and partnerships.</p>
-    <span class="card-tag">EUROPEAN PARTNERSHIPS</span>
-   </article>
-
-   <article class="card">
-    <div class="card-icon">💻</div>
-    <h3>AI & Digital Skills</h3>
-    <p>Supporting digital literacy, technology awareness and future-oriented skills.</p>
-    <span class="card-tag">DIGITAL DEVELOPMENT</span>
-   </article>
-
-   <article class="card">
-    <div class="card-icon">🤝</div>
-    <h3>Social Inclusion</h3>
-    <p>Supporting equal opportunities, intercultural understanding and participation for all young people.</p>
-    <span class="card-tag">INCLUSION</span>
-   </article>
-
-   <article class="card">
-    <div class="card-icon">🌱</div>
-    <h3>Active Citizenship</h3>
-    <p>Encouraging young people to participate in community development and civic life.</p>
-    <span class="card-tag">YOUTH PARTICIPATION</span>
-   </article>
-
-  </div>
- </div>
-</section>
-
-<!-- ERASMUS -->
-
-<section id="erasmus">
- <div class="container">
-
-  <div class="erasmus-intro">
-   <div>
-    <div class="kicker">European Programmes · EPYA</div>
-    <h2 class="section-title">Discover Erasmus+ and European Opportunities.</h2>
-    <p>
-     Erasmus+ is the European Union programme supporting education,
-     training, youth and sport. It creates opportunities for people
-     and organisations to learn, exchange experiences, cooperate
-     internationally and develop new skills.
-    </p>
-   </div>
-
-   <div class="erasmus-definition">
-    <strong>What is Erasmus+?</strong>
-    <p>
-     Erasmus+ supports international mobility, youth exchanges,
-     professional development, cooperation between organisations
-     and innovative educational activities. It promotes inclusion,
-     digital transformation, environmental sustainability and
-     participation in democratic life.
-    </p>
-   </div>
-  </div>
-
-  <div class="kicker">Main Project Opportunities</div>
-  <h2 class="section-title">Erasmus+ Project Types</h2>
-
-  <p class="section-desc">
-   Different actions support young people, youth workers and
-   organisations through learning, mobility and cooperation.
-  </p>
-
-  <div class="program-grid">
-
-   <article class="program">
-    <div class="program-code">KA152</div>
-    <div>
-     <h3>Youth Exchanges</h3>
-     <p>Young people from different countries meet and participate in non-formal learning activities, exchanging ideas, cultures and experiences.</p>
-     <span class="program-label">YOUTH MOBILITY</span>
-    </div>
-   </article>
-
-   <article class="program">
-    <div class="program-code">KA153</div>
-    <div>
-     <h3>Mobility of Youth Workers</h3>
-     <p>Training, job shadowing and learning opportunities that improve youth workers' methods, knowledge and professional networks.</p>
-     <span class="program-label">YOUTH WORKER DEVELOPMENT</span>
-    </div>
-   </article>
-
-   <article class="program">
-    <div class="program-code">KA210</div>
-    <div>
-     <h3>Small-Scale Partnerships</h3>
-     <p>Cooperation projects designed to help organisations exchange practices, strengthen capacity and develop useful results.</p>
-     <span class="program-label">ORGANISATIONAL COOPERATION</span>
-    </div>
-   </article>
-
-   <article class="program">
-    <div class="program-code">KA220</div>
-    <div>
-     <h3>Cooperation Partnerships</h3>
-     <p>International partnerships that develop innovative approaches, exchange expertise and improve education and youth work.</p>
-     <span class="program-label">INTERNATIONAL PARTNERSHIPS</span>
-    </div>
-   </article>
-
-  </div>
-
-  <div class="esc-box">
-   <div class="esc-icon">💚</div>
-   <div>
-    <h3>European Solidarity Corps (ESC)</h3>
-    <p>
-     The European Solidarity Corps offers young people opportunities
-     to contribute to society through solidarity activities and
-     volunteering. Projects can address environmental protection,
-     social inclusion, community development and local needs.
-     Participants develop skills while making a positive contribution
-     to communities.
-    </p>
-   </div>
-  </div>
-
- </div>
-</section>
-
-<!-- MUGLA -->
-
-<section class="mugla" id="mugla">
- <div class="container mugla-grid">
-
-  <div>
-   <div class="kicker">Our Home · 🇹🇷 Türkiye</div>
-
-   <h2 class="section-title">Muğla: Where Nature Meets Sustainable Tourism.</h2>
-
-   <p>
-    Muğla is one of Türkiye's remarkable regions, known for its
-    beautiful coastline, green landscapes, rich cultural heritage
-    and international tourism importance.
-   </p>
-
-   <p>
-    From the turquoise waters of the Aegean to the pine forests
-    surrounding Akyaka and Gökova, Muğla offers an inspiring setting
-    for environmental education, responsible tourism and intercultural exchange.
-   </p>
-
-   <p>
-    EPYA aims to contribute to the positive international promotion
-    of Muğla by introducing its natural beauty, cultural identity
-    and sustainable tourism potential to international youth networks
-    and partner organisations.
-   </p>
-
-   <p>
-    Through international projects, we want to create meaningful
-    connections between Muğla and Europe while supporting local
-    communities and environmental awareness.
-   </p>
-
-   <div class="mugla-points">
-    <div>🏞️ Nature & Outdoor Learning</div>
-    <div>🏛️ Cultural Heritage</div>
-    <div>🌱 Environmental Protection</div>
-    <div>🧭 Sustainable Tourism</div>
-   </div>
-  </div>
-
-  <div class="mugla-photo">
-   <div class="photo-caption">
-    <strong>Akyaka · Muğla, Türkiye</strong>
-    <span>Turquoise coastline, pine forests and natural beauty.</span>
-   </div>
-  </div>
-
- </div>
-</section>
-
-<!-- PRESIDENT -->
-
-<section id="president">
- <div class="container president-grid">
-
-  <div class="president-card">
-   <div>
-    <div class="president-avatar">NA</div>
-    <h3>Naeem Abbas</h3>
-    <p>Founder & President</p>
-    <p>EPYA · E Plus Youth Association</p>
-   </div>
-  </div>
-
-  <div class="president-content">
-   <div class="kicker">Leadership & Vision · EPYA</div>
-   <h2 class="section-title">Building Connections. Inspiring Young People.</h2>
-
-   <p>
-    Naeem Abbas is the Founder and President of E Plus Youth
-    Association. He brings tourism-related education and experience,
-    with a strong interest in sustainable tourism and the relationship
-    between destinations, local communities and the environment.
-   </p>
-
-   <p>
-    His Erasmus+ project experience in Antalya and Çeşme has
-    strengthened his interest in non-formal education,
-    intercultural exchange and international youth cooperation.
-   </p>
-
-   <p>
-    Through EPYA, he aims to create meaningful opportunities
-    for young people, support environmental awareness and build
-    connections between Muğla and international youth networks.
-   </p>
-
-   <p>
-    He sees Muğla not only as an internationally recognised tourism
-    destination, but also as a region with great potential for
-    responsible tourism, environmental learning, youth participation
-    and sustainable local development.
-   </p>
-
-   <div class="president-tags">
-    <span>Tourism-Related Education & Experience</span>
-    <span>Sustainable Tourism</span>
-    <span>Erasmus+ Experience</span>
-    <span>Youth Engagement</span>
-    <span>International Cooperation</span>
-   </div>
-  </div>
-
- </div>
-</section>
-
-<!-- PARTNERSHIP AND CONTACT -->
-
-<section class="contact" id="contact">
- <div class="container">
-
-  <div class="contact-heading">
-   <div class="kicker">Connect With EPYA</div>
-   <h2 class="section-title">Let's Create Something Meaningful Together.</h2>
-   <p>
-    We welcome NGOs, youth organisations, educational institutions,
-    local authorities and international partners interested in
-    Erasmus+, environmental sustainability and youth cooperation.
-   </p>
-  </div>
-
-  <div class="contact-layout">
-
-   <div class="contact-message">
-    <div class="kicker">Partnership Opportunities</div>
-    <h3>Become a Partner of EPYA.</h3>
-
-    <p>
-     Are you an organisation looking for reliable international
-     partners? Are you interested in developing Erasmus+ projects,
-     youth exchanges, ESC activities or environmental initiatives?
-    </p>
-
-    <p>
-     We would be happy to connect, exchange ideas and explore
-     opportunities for future cooperation.
-    </p>
-
-    <div class="invite">
-     <strong>Interested in working with us?</strong><br>
-     Please contact EPYA by email for partnership proposals,
-     project collaboration or further organisational information.
-    </div>
-
-    <a class="btn btn-main"
-       style="margin-top:24px"
-       href="https://mail.google.com/mail/?view=cm&fs=1&to=eplusyouthassociation@gmail.com&su=Partnership%20with%20EPYA"
-       target="_blank" rel="noopener">
-       Send Partnership Email ↗
-    </a>
-   </div>
-
-   <div>
-
-    <div class="contact-cards">
-
-     <!-- EMAIL -->
-     <a class="contact-card"
-        href="https://mail.google.com/mail/?view=cm&fs=1&to=eplusyouthassociation@gmail.com"
-        target="_blank" rel="noopener">
-
-      <div class="contact-icon">
-       <svg viewBox="0 0 24 24">
-        <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5zm2 .3v.3l8 5.7 8-5.7v-.3a.5.5 0 0 0-.5-.5h-15a.5.5 0 0 0-.5.5zm16 2.7-7.4 5.3a1 1 0 0 1-1.2 0L4 8.5v10a.5.5 0 0 0 .5.5h15a.5.5 0 0 0 .5-.5z"/>
-       </svg>
+  <!-- =========================================================================
+       7 HASH-ROUTED PAGES — OPEN EDITORIAL MAGAZINE LAYOUT
+       ========================================================================= -->
+  <main>
+
+    <!-- =======================================================================
+         1. #HOME — Youthful Erasmus+ Hero (NO Globe, NO Maps)
+         ======================================================================= -->
+    <section id="view-home" class="page-view active hero-grid-bg" data-view="home">
+      <div class="container">
+        <div class="hero-layout">
+          <div>
+            <div class="eyebrow">
+              <span class="flag-pair" data-flag-pair="20"></span>
+              <span>Muğla, Türkiye · Registered Youth NGO</span>
+            </div>
+            <h1 class="hero-title">
+              Empowering Youth for a <span class="serif-accent">Greener Europe.</span>
+            </h1>
+            <p class="hero-lead">
+              E Plus Youth Association connects university students and young changemakers in southwestern Türkiye with European partners through Erasmus+ and European Solidarity Corps cooperation, advancing sustainability, digital skills, and social inclusion.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:12px;">
+              <a href="#partner" class="btn-primary" data-route="partner">Partner With Us →</a>
+              <button type="button" class="btn-outline" data-download-pif>Download PIF (PDF)</button>
+            </div>
+          </div>
+
+          <!-- 4:3 Realistic Youth Students Photo Frame -->
+          <div class="photo-frame ratio-4-3" aria-label="Turkish and European university students collaborating on an Erasmus+ youth project">
+            <!-- Editorial SVG Fallback (only visible if offline or before local/live photo loads) -->
+            <svg class="photo-fallback-svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of young students outdoors with laptops and Turkish and EU flags">
+              <defs>
+                <linearGradient id="skyHome" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#0E3B2E"/>
+                  <stop offset="65%" stop-color="#19624B"/>
+                  <stop offset="100%" stop-color="#278265"/>
+                </linearGradient>
+              </defs>
+              <rect width="800" height="600" fill="url(#skyHome)"/>
+              <circle cx="670" cy="110" r="56" fill="#FBBF24" opacity="0.24"/>
+              <path d="M0 390 Q200 320 420 380 T800 350 L800 600 L0 600 Z" fill="#0B2D23"/>
+              <!-- Stylized Outdoor Youth Group with Laptops -->
+              <g transform="translate(150, 210)">
+                <rect x="40" y="130" width="420" height="14" rx="7" fill="#D1E5DC" opacity="0.35"/>
+                <!-- Student 1 -->
+                <circle cx="115" cy="60" r="24" fill="#F1C6A8"/>
+                <path d="M80 132 C80 96 150 96 150 132 Z" fill="#10B981"/>
+                <!-- Student 2 -->
+                <circle cx="205" cy="46" r="25" fill="#E8B490"/>
+                <path d="M168 132 C168 88 242 88 242 132 Z" fill="#003399"/>
+                <!-- Student 3 -->
+                <circle cx="300" cy="52" r="24" fill="#F5D0B5"/>
+                <path d="M265 132 C265 92 335 92 335 132 Z" fill="#E30A17"/>
+                <!-- Student 4 -->
+                <circle cx="385" cy="62" r="23" fill="#DCA785"/>
+                <path d="M352 132 C352 98 418 98 418 132 Z" fill="#F59E0B"/>
+                <!-- Open Laptops -->
+                <polygon points="150,130 220,130 212,102 158,102" fill="#E2EFE9"/>
+                <polygon points="275,130 345,130 337,102 283,102" fill="#E2EFE9"/>
+              </g>
+              <text x="400" y="110" text-anchor="middle" fill="#E2EFE9" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" letter-spacing="2">ERASMUS+ YOUTH COLLABORATION</text>
+              <text x="400" y="134" text-anchor="middle" fill="#8FA89F" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Use "Change Photo" to add your own local campus picture</text>
+            </svg>
+
+            <img id="homeYouthImg" alt="Turkish and European university students collaborating outdoors on an Erasmus+ youth project" referrerpolicy="no-referrer" decoding="async" />
+
+            <div class="photo-tools">
+              <button type="button" class="photo-tool-btn" id="homeChangePhotoBtn" title="Upload your own photo (saved locally)">Change Photo</button>
+            </div>
+
+            <div class="photo-badge">
+              <span class="flag-pair" data-flag-pair="18"></span>
+              <span>Türkiye &amp; Europe · Erasmus+ Youth</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Un-boxed Metric Strip separated ONLY by a thin top hairline -->
+        <div class="hero-metrics">
+          <div>
+            <div class="metric-val">6 Strategic Pillars</div>
+            <div class="metric-lbl">EU-Aligned Youth Priorities</div>
+          </div>
+          <div>
+            <div class="metric-val">5 Erasmus+ &amp; ESC Tracks</div>
+            <div class="metric-lbl">Mobility, Training &amp; Partnerships</div>
+          </div>
+          <div>
+            <div class="metric-val">E10449847</div>
+            <div class="metric-lbl">Official EU Organisation ID</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         2. #ABOUT — Open Editorial (Zero 4-sided boxes)
+         ======================================================================= -->
+    <section id="view-about" class="page-view" data-view="about">
+      <div class="container">
+        <div class="page-header">
+          <div class="eyebrow">About EPYA</div>
+          <h1 class="page-title">Built by Youth, <span class="serif-accent">Rooted in Muğla</span></h1>
+          <p class="page-lead">An independent non-profit youth association connecting southwestern Türkiye with European civil society.</p>
+        </div>
+
+        <div style="max-width:780px; margin-bottom:48px;">
+          <p class="prose">
+            E Plus Gençlik Derneği (E Plus Youth Association, EPYA) is a youth led non-profit organisation registered locally in Muğla, Türkiye under EU Organisation ID <span class="mono">E10449847</span>. Founded to turn local energy into structured international cooperation, we bridge university students, young volunteers, and European partner NGOs.
+          </p>
+          <p class="prose">
+            Through non-formal education, intercultural dialogue, and practical sustainability initiatives, EPYA equips young people to respond thoughtfully to Europe’s green and digital transitions.
+          </p>
+        </div>
+
+        <!-- Mission & Vision — Thin top accent line ONLY -->
+        <div class="open-2" style="margin-bottom:56px;">
+          <div class="top-line-item">
+            <h2 style="font-size:13px; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent-text); margin-bottom:10px;">Mission</h2>
+            <p class="prose">To equip young people with green competencies, responsible digital literacy, intercultural fluency, and civic confidence through high-quality non-formal education and Erasmus+ mobility.</p>
+          </div>
+          <div class="top-line-item">
+            <h2 style="font-size:13px; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent-text); margin-bottom:10px;">Vision</h2>
+            <p class="prose">A connected, inclusive, and climate-resilient Europe where young citizens from coastal and regional communities participate as equal builders of sustainable futures.</p>
+          </div>
+        </div>
+
+        <!-- Legal Identity — Clean Open Horizontal Hairline Rows -->
+        <h2 class="section-title">Legal Identity</h2>
+        <div class="kv-list" style="margin-bottom:52px; max-width:860px;">
+          <div class="kv-row"><span class="kv-key">Legal Name (TR)</span><span class="kv-val">E Plus Gençlik Derneği</span></div>
+          <div class="kv-row"><span class="kv-key">English Name</span><span class="kv-val">E Plus Youth Association</span></div>
+          <div class="kv-row"><span class="kv-key">EU Organisation ID</span><span class="kv-val mono">E10449847</span></div>
+          <div class="kv-row"><span class="kv-key">Registration Authority</span><span class="kv-val">Local Government Office, Muğla, Türkiye</span></div>
+          <div class="kv-row"><span class="kv-key">Organisation Type</span><span class="kv-val">Non-Profit Youth Civil Society Association</span></div>
+          <div class="kv-row"><span class="kv-key">Official Website</span><span class="kv-val"><a href="https://eplusyouthassociation.com.tr/" target="_blank" rel="noopener noreferrer" class="text-link">E Plus Youth Association ↗</a></span></div>
+        </div>
+
+        <!-- Core Operating Values — Open 4-Column Typographic Layout -->
+        <h2 class="section-title">Core Operating Values</h2>
+        <div class="open-4" style="margin-bottom:44px;">
+          <div class="top-line-item-subtle">
+            <div class="mono" style="font-size:12px; color:var(--accent-text); margin-bottom:8px;">01</div>
+            <h3 style="font-size:16px; font-weight:700; margin-bottom:6px;">Non-Formal Education</h3>
+            <p style="font-size:14px; color:var(--text-muted);">Experiential workshops, peer mentoring, and outdoor learning over passive instruction.</p>
+          </div>
+          <div class="top-line-item-subtle">
+            <div class="mono" style="font-size:12px; color:var(--accent-text); margin-bottom:8px;">02</div>
+            <h3 style="font-size:16px; font-weight:700; margin-bottom:6px;">Cross-Border Solidarity</h3>
+            <p style="font-size:14px; color:var(--text-muted);">Reciprocal European partnerships grounded in mutual respect and shared civic values.</p>
+          </div>
+          <div class="top-line-item-subtle">
+            <div class="mono" style="font-size:12px; color:var(--accent-text); margin-bottom:8px;">03</div>
+            <h3 style="font-size:16px; font-weight:700; margin-bottom:6px;">Measurable Sustainability</h3>
+            <p style="font-size:14px; color:var(--text-muted);">Low-impact travel, waste reduction, and climate literacy woven into every activity.</p>
+          </div>
+          <div class="top-line-item-subtle">
+            <div class="mono" style="font-size:12px; color:var(--accent-text); margin-bottom:8px;">04</div>
+            <h3 style="font-size:16px; font-weight:700; margin-bottom:6px;">Youth-Led Transparency</h3>
+            <p style="font-size:14px; color:var(--text-muted);">Accountable governance, open communication, and genuine youth ownership.</p>
+          </div>
+        </div>
+
+        <a href="#president" class="text-link" data-route="president">Meet our President →</a>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         3. #FOCUS — Centered Inline SVG Orbital Hub + 2-Col Open Hairline Grid
+         ======================================================================= -->
+    <section id="view-focus" class="page-view" data-view="focus">
+      <div class="container">
+        <div class="page-header">
+          <div class="eyebrow">EU Horizontal Priorities</div>
+          <h1 class="page-title">Strategic <span class="serif-accent">Focus</span> Pillars</h1>
+          <p class="page-lead">Six interconnected priorities guiding our local workshops, campus advocacy, and Erasmus+ youth cooperation.</p>
+        </div>
+
+        <!-- Centered Custom Inline SVG Orbital Hub -->
+        <div class="orbital-wrap" aria-label="Diagram of EPYA 6 EU-Aligned Strategic Pillars">
+          <svg viewBox="0 0 920 360" width="100%" height="auto" role="img" aria-label="Six strategic pillars orbiting sustainability and youth growth">
+            <ellipse cx="460" cy="180" rx="290" ry="124" fill="none" stroke="var(--border-strong)" stroke-width="1.2" stroke-dasharray="5 5" />
+            <ellipse cx="460" cy="180" rx="185" ry="78" fill="none" stroke="var(--border)" stroke-width="1" />
+            <g stroke="var(--border-strong)" stroke-width="1.2">
+              <line x1="460" y1="180" x2="170" y2="80" />
+              <line x1="460" y1="180" x2="460" y2="46" />
+              <line x1="460" y1="180" x2="750" y2="80" />
+              <line x1="460" y1="180" x2="170" y2="280" />
+              <line x1="460" y1="180" x2="460" y2="314" />
+              <line x1="460" y1="180" x2="750" y2="280" />
+            </g>
+            <circle cx="460" cy="180" r="62" fill="var(--surface)" stroke="var(--accent)" stroke-width="2" />
+            <text x="460" y="176" text-anchor="middle" fill="var(--text)" font-family="Plus Jakarta Sans, sans-serif" font-size="20" font-weight="800">EPYA</text>
+            <text x="460" y="196" text-anchor="middle" fill="var(--accent-text)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">YOUTH &amp; GREEN</text>
+
+            <g transform="translate(52, 52)">
+              <rect width="236" height="54" rx="27" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2" />
+              <text x="20" y="31" fill="var(--accent-text)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">01</text>
+              <text x="44" y="31" fill="var(--text)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Green Infrastructure</text>
+            </g>
+            <g transform="translate(342, 18)">
+              <rect width="236" height="54" rx="27" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2" />
+              <text x="20" y="31" fill="var(--accent-text)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">02</text>
+              <text x="44" y="31" fill="var(--text)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Circular Economy</text>
+            </g>
+            <g transform="translate(632, 52)">
+              <rect width="236" height="54" rx="27" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2" />
+              <text x="20" y="31" fill="var(--accent-text)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">03</text>
+              <text x="44" y="31" fill="var(--text)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Sustainable Tourism</text>
+            </g>
+            <g transform="translate(52, 254)">
+              <rect width="236" height="54" rx="27" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2" />
+              <text x="20" y="31" fill="var(--accent-text)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">04</text>
+              <text x="44" y="31" fill="var(--text)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Digital &amp; AI Literacy</text>
+            </g>
+            <g transform="translate(342, 288)">
+              <rect width="236" height="54" rx="27" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2" />
+              <text x="20" y="31" fill="var(--accent-text)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">05</text>
+              <text x="44" y="31" fill="var(--text)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Social Inclusion</text>
+            </g>
+            <g transform="translate(632, 254)">
+              <rect width="236" height="54" rx="27" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2" />
+              <text x="20" y="31" fill="var(--accent-text)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">06</text>
+              <text x="44" y="31" fill="var(--text)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Civic Leadership</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Open 2-Column Magazine Layout (NO boxes) -->
+        <div class="pillar-list" style="border-top:1px solid var(--border);">
+          <div class="pillar-row">
+            <span class="pillar-num">01</span>
+            <div>
+              <h2 style="font-size:18px; font-weight:700; margin-bottom:6px;">Green Infrastructure &amp; Climate Action</h2>
+              <p class="prose" style="font-size:14.5px;">We advocate for eco-friendly urban planning, shaded cycling routes, native tree canopies, and greener university campuses. Our initiatives encourage practical nature-based solutions that cool towns and strengthen local climate resilience.</p>
+            </div>
+          </div>
+          <div class="pillar-row">
+            <span class="pillar-num">02</span>
+            <div>
+              <h2 style="font-size:18px; font-weight:700; margin-bottom:6px;">Circular Economy &amp; Sustainable Living</h2>
+              <p class="prose" style="font-size:14.5px;">We promote everyday climate literacy, zero-waste habits, and Reduce–Reuse–Recycle practices among young people. From coastal clean-ups to repair workshops, we make sustainable living tangible and accessible.</p>
+            </div>
+          </div>
+          <div class="pillar-row">
+            <span class="pillar-num">03</span>
+            <div>
+              <h2 style="font-size:18px; font-weight:700; margin-bottom:6px;">Sustainable Tourism &amp; Heritage Protection</h2>
+              <p class="prose" style="font-size:14.5px;">Drawing on Muğla’s coastal and cultural wealth, we raise awareness around low-impact travel and responsible hospitality. Young learners explore how local economies can thrive while safeguarding forests, bays, and heritage.</p>
+            </div>
+          </div>
+          <div class="pillar-row">
+            <span class="pillar-num">04</span>
+            <div>
+              <h2 style="font-size:18px; font-weight:700; margin-bottom:6px;">Digital Technology &amp; AI Literacy</h2>
+              <p class="prose" style="font-size:14.5px;">We equip students and youth workers with practical digital fluency, ethical artificial intelligence education, and smart collaboration tools. Strengthening online safety and inclusive tech access helps youth innovate responsibly.</p>
+            </div>
+          </div>
+          <div class="pillar-row">
+            <span class="pillar-num">05</span>
+            <div>
+              <h2 style="font-size:18px; font-weight:700; margin-bottom:6px;">Social Inclusion &amp; Equal Opportunity</h2>
+              <p class="prose" style="font-size:14.5px;">We expand access to European learning opportunities for underrepresented young people through intercultural dialogue and welcoming spaces. Every project champions dignity, human rights awareness, and youth wellbeing.</p>
+            </div>
+          </div>
+          <div class="pillar-row">
+            <span class="pillar-num">06</span>
+            <div>
+              <h2 style="font-size:18px; font-weight:700; margin-bottom:6px;">Civic Leadership &amp; Youth Participation</h2>
+              <p class="prose" style="font-size:14.5px;">We encourage democratic engagement, constructive advocacy, and project leadership skills. By mentoring young citizens to design local actions, we help turn youth voice into lasting community impact.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         4. #PROGRAMS — Youthful Turkish & European Culture, Open Horizontal Rows
+         ======================================================================= -->
+    <section id="view-programs" class="page-view" data-view="programs">
+      <div class="container">
+        <div class="page-header">
+          <div class="eyebrow">
+            <span class="flag-pair" data-flag-pair="18"></span>
+            <span>Turkish &amp; European Youth Cooperation</span>
+          </div>
+          <h1 class="page-title">Erasmus+ &amp; <span class="serif-accent">European Solidarity</span> Corps</h1>
+          <p class="page-lead">Structured European cooperation tracks bringing together young people, students, and NGOs for meaningful intercultural learning.</p>
+        </div>
+
+        <!-- Featured 16:9 Youthful Erasmus+ Photo Frame -->
+        <div class="photo-frame ratio-16-9" style="margin-bottom:36px;" aria-label="Turkish and European young students at an outdoor Erasmus+ youth exchange">
+          <!-- Clean Youthful Banner Vector Fallback -->
+          <svg class="photo-fallback-svg" viewBox="0 0 1200 675" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Youthful Erasmus+ Youth Exchange banner illustration">
+            <defs>
+              <linearGradient id="progSky" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#0B3023"/>
+                <stop offset="55%" stop-color="#14533D"/>
+                <stop offset="100%" stop-color="#0B2239"/>
+              </linearGradient>
+            </defs>
+            <rect width="1200" height="675" fill="url(#progSky)"/>
+            <path d="M0 490 Q320 400 640 475 T1200 430 L1200 675 L0 675 Z" fill="#08241A"/>
+            <!-- Crisp White Banner with Blue Erasmus+ Text -->
+            <g transform="translate(270, 210)">
+              <rect x="0" y="0" width="660" height="142" rx="14" fill="#FFFFFF" stroke="#D0DDD6" stroke-width="3"/>
+              <text x="330" y="64" text-anchor="middle" fill="#003399" font-family="Plus Jakarta Sans, sans-serif" font-size="38" font-weight="800" letter-spacing="-0.5">Erasmus+ Youth Exchange</text>
+              <text x="330" y="104" text-anchor="middle" fill="#0B3023" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="600">Türkiye &amp; Europe · Green Future Together</text>
+            </g>
+            <!-- Youth Group Silhouettes Below -->
+            <g transform="translate(340, 390)" opacity="0.92">
+              <circle cx="60" cy="40" r="24" fill="#F1C6A8"/><path d="M26 130 C26 86 94 86 94 130 Z" fill="#E30A17"/>
+              <circle cx="155" cy="30" r="25" fill="#E6B89C"/><path d="M120 130 C120 82 190 82 190 130 Z" fill="#10B981"/>
+              <circle cx="260" cy="36" r="25" fill="#F5D0B5"/><path d="M225 130 C225 84 295 84 295 130 Z" fill="#003399"/>
+              <circle cx="365" cy="32" r="24" fill="#E0AC88"/><path d="M332 130 C332 86 398 86 398 130 Z" fill="#F59E0B"/>
+              <circle cx="460" cy="42" r="23" fill="#F1C6A8"/><path d="M428 130 C428 90 492 90 492 130 Z" fill="#34D399"/>
+            </g>
+          </svg>
+
+          <img id="programsPhotoImg" alt="Smiling young university students at a European Erasmus+ youth exchange gathering" referrerpolicy="no-referrer" decoding="async" />
+
+          <div class="photo-tools">
+            <button type="button" class="photo-tool-btn" id="programsNextPhotoBtn" title="Load another student photo">Next Photo</button>
+            <button type="button" class="photo-tool-btn" id="programsChangePhotoBtn" title="Upload your own photo (saved locally)">Change Photo</button>
+          </div>
+
+          <div class="photo-badge">
+            <span class="flag-pair" data-flag-pair="18"></span>
+            <span>Türkiye &amp; Europe · Erasmus+ Youth Exchange</span>
+          </div>
+        </div>
+
+        <!-- 2 Open Editorial Paragraphs -->
+        <div style="max-width:820px; margin-bottom:24px;">
+          <h2 class="section-title">Bridging Turkish &amp; European Youth Culture</h2>
+          <p class="prose">
+            Every Erasmus+ project hosted or joined by EPYA brings together the warmth of Aegean Turkish hospitality and the vibrant diversity of European student life. Through workshops, cultural evenings, and outdoor sustainability challenges, young participants form genuine friendships that outlast the project week.
+          </p>
+          <p class="prose">
+            We design learning spaces specifically for young people—active, collaborative, creative, and grounded in shared European values of inclusion, environmental stewardship, and mutual respect.
+          </p>
+        </div>
+
+        <!-- 5 Open Horizontal Track Rows (NO boxes) -->
+        <div class="track-list">
+          <div class="track-row">
+            <div><span class="pill-code">KA152-YOU</span></div>
+            <div>
+              <h3 style="font-size:18px; font-weight:700; margin-bottom:6px;">Youth Exchanges</h3>
+              <p class="prose" style="font-size:14.5px;">Short-term intercultural learning projects uniting youth groups (ages 13–30) from Türkiye and Europe around green living, digital literacy, and social inclusion.</p>
+            </div>
+          </div>
+          <div class="track-row">
+            <div><span class="pill-code">KA153-YOU</span></div>
+            <div>
+              <h3 style="font-size:18px; font-weight:700; margin-bottom:6px;">Mobility of Youth Workers</h3>
+              <p class="prose" style="font-size:14.5px;">Training courses, seminars, and study visits building practical facilitation, sustainability, and ethical digital competencies among youth leaders and educators.</p>
+            </div>
+          </div>
+          <div class="track-row">
+            <div><span class="pill-code">KA210-YOU</span></div>
+            <div>
+              <h3 style="font-size:18px; font-weight:700; margin-bottom:6px;">Small-Scale Partnerships</h3>
+              <p class="prose" style="font-size:14.5px;">Accessible 6–24 month cross-border collaborations empowering grassroots NGOs and newcomers to co-create local guides, workshops, and youth campaigns.</p>
+            </div>
+          </div>
+          <div class="track-row">
+            <div><span class="pill-code">KA220-YOU</span></div>
+            <div>
+              <h3 style="font-size:18px; font-weight:700; margin-bottom:6px;">Cooperation Partnerships</h3>
+              <p class="prose" style="font-size:14.5px;">Strategic 12–36 month European consortia producing scalable educational toolkits, circular-economy models, and open-access resources for youth organisations.</p>
+            </div>
+          </div>
+          <div class="track-row">
+            <div><span class="pill-code">ESC</span></div>
+            <div>
+              <h3 style="font-size:18px; font-weight:700; margin-bottom:6px;">European Solidarity Corps</h3>
+              <p class="prose" style="font-size:14.5px;">Individual and team volunteering projects (ages 18–30) tackling coastal conservation, climate awareness, and inclusive community support across Europe.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1 Clean Subtle CTA Band -->
+        <div class="cta-band">
+          <div>
+            <h3 style="font-size:19px; font-weight:700; margin-bottom:4px;">Ready to co-design a project?</h3>
+            <p style="font-size:14.5px; color:var(--text-muted);">Exchange Partner Information Forms with EPYA and build our next Erasmus+ proposal together.</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <a href="#partner" class="btn-primary" data-route="partner">Start a Partnership →</a>
+            <button type="button" class="btn-gold" data-download-pif style="height:44px; padding:0 20px;">Download PIF</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         5. #MUGLA — Open Sustainability Story + Strictly 3 Real Coastal Photos
+         ======================================================================= -->
+    <section id="view-mugla" class="page-view" data-view="mugla">
+      <div class="container">
+        <div class="page-header">
+          <div class="eyebrow">Muğla, Türkiye</div>
+          <h1 class="page-title">Living <span class="serif-accent">Sustainability</span> by the Aegean</h1>
+          <p class="page-lead">How our home region inspires real environmental action across Europe.</p>
+        </div>
+
+        <div style="max-width:800px; margin-bottom:48px;">
+          <p class="prose">
+            In Muğla, sustainability is not an abstract policy paper—it is woven into everyday life. Across sweeping pine-covered mountains, protected turquoise coastlines, <em>Cittaslow</em> calm-city rhythms, and heritage woodcraft architecture, the region shows how communities can thrive in genuine harmony with nature.
+          </p>
+          <p class="prose">
+            Living inside this living example gives E Plus Youth Association real energy, proof, and courage. When young visitors from Europe step onto Muğla’s trails and bays, environmental awareness stops being theory and becomes something they can see, breathe, and carry back home.
+          </p>
+          <p class="prose">
+            From protecting Mediterranean marine ecosystems to promoting mindful eco-tourism, Muğla is both our home and our open-air classroom for teaching sustainable living to the wider world.
+          </p>
+        </div>
+
+        <!-- Strictly 3 Clean 4:3 Photo Frames (Captions openly underneath, no wrapping boxes) -->
+        <div class="open-3">
+          <figure>
+            <div class="photo-frame ratio-4-3" data-city-frame="fethiye" style="margin-bottom:12px;">
+              <svg class="photo-fallback-svg" viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="600" height="450" fill="#0B2E26"/><path d="M0 290 Q180 220 360 275 T600 250 L600 450 L0 450 Z" fill="#134E4A"/>
+              </svg>
+              <img alt="Fethiye turquoise bay and pine coastline in Muğla" referrerpolicy="no-referrer" decoding="async" />
+            </div>
+            <figcaption>
+              <strong style="display:block; font-size:17px; color:var(--text);">Fethiye</strong>
+              <span style="font-size:13.5px; color:var(--text-muted);">Protected turquoise bays and low-impact coastal stewardship along the Mediterranean.</span>
+            </figcaption>
+          </figure>
+
+          <figure>
+            <div class="photo-frame ratio-4-3" data-city-frame="marmaris" style="margin-bottom:12px;">
+              <svg class="photo-fallback-svg" viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="600" height="450" fill="#0E2B22"/><path d="M0 275 Q200 215 400 270 T600 240 L600 450 L0 450 Z" fill="#14532D"/>
+              </svg>
+              <img alt="Marmaris pine-clad hills meeting Aegean waters in Muğla" referrerpolicy="no-referrer" decoding="async" />
+            </div>
+            <figcaption>
+              <strong style="display:block; font-size:17px; color:var(--text);">Marmaris</strong>
+              <span style="font-size:13.5px; color:var(--text-muted);">Pine-clad hillsides meeting Aegean waters, highlighting forest protection and clean seas.</span>
+            </figcaption>
+          </figure>
+
+          <figure>
+            <div class="photo-frame ratio-4-3" data-city-frame="bodrum" style="margin-bottom:12px;">
+              <svg class="photo-fallback-svg" viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="600" height="450" fill="#0B2230"/><path d="M0 300 Q220 245 420 285 T600 265 L600 450 L0 450 Z" fill="#164E63"/>
+              </svg>
+              <img alt="Bodrum castle harbor and Aegean heritage in Muğla" referrerpolicy="no-referrer" decoding="async" />
+            </div>
+            <figcaption>
+              <strong style="display:block; font-size:17px; color:var(--text);">Bodrum</strong>
+              <span style="font-size:13.5px; color:var(--text-muted);">Architectural heritage balancing cultural preservation with sustainable tourism.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         6. #PRESIDENT — Pure Open Editorial Profile & Timeline (ZERO Boxes)
+         ======================================================================= -->
+    <section id="view-president" class="page-view" data-view="president">
+      <div class="container">
+        <div class="page-header">
+          <div class="eyebrow">Leadership</div>
+          <h1 class="page-title">Founder &amp; <span class="serif-accent">President</span></h1>
+          <p class="page-lead">Guiding E Plus Youth Association’s vision for youth empowerment, sustainability, and European cooperation.</p>
+        </div>
+
+        <!-- Open 2-Column Top Layout (NO outer box frames) -->
+        <div class="president-top">
+          <div class="monogram-col">
+            <div class="monogram-circle" aria-label="Naeem Abbas portrait">
+              <span>NA</span>
+              <img id="presidentPortraitImg" alt="Naeem Abbas, Founder and President of E Plus Youth Association" />
+              <button type="button" class="portrait-upload-btn" id="uploadPortraitBtn">Upload Portrait</button>
+            </div>
+            <div>
+              <div style="font-size:19px; font-weight:800; color:var(--text);">Naeem Abbas</div>
+              <div style="font-size:13.5px; font-weight:600; color:var(--accent-text);">Founder &amp; President</div>
+              <div style="font-size:13px; color:var(--text-muted);">Muğla, Türkiye</div>
+            </div>
+          </div>
+
+          <div>
+            <p class="prose">
+              Naeem Abbas is the Founder and President of E Plus Youth Association in Muğla, Türkiye, and a Student at Muğla Sıtkı Koçman University (MSKU), Muğla. Motivated by the region’s everyday commitment to nature and community wellbeing, he established EPYA to create meaningful pathways between local youth and European civil society.
+            </p>
+            <p class="prose">
+              Having experienced the transformative power of Erasmus+ non-formal education first-hand as a participant, he focuses on building transparent, youth-led projects centered on climate literacy, green campuses, responsible digital skills, and cross-border friendship.
+            </p>
+            <p class="prose">
+              Through E Plus Youth Association, his goal is to ensure that young people from Muğla and across Türkiye participate actively as equal contributors in Europe’s sustainable future.
+            </p>
+
+            <!-- Borderless Hairline Metadata Strip -->
+            <div class="kv-list" style="margin-top:26px;">
+              <div class="kv-row"><span class="kv-key">Role</span><span class="kv-val">Founder &amp; President</span></div>
+              <div class="kv-row"><span class="kv-key">Education</span><span class="kv-val">Student at Muğla Sıtkı Koçman University (MSKU), Muğla</span></div>
+              <div class="kv-row"><span class="kv-key">Base</span><span class="kv-val">Muğla, Türkiye</span></div>
+              <div class="kv-row"><span class="kv-key">Organisation</span><span class="kv-val">E Plus Youth Association (EPYA)</span></div>
+            </div>
+
+            <!-- Open Pull-Quote (Left vertical accent line ONLY) -->
+            <blockquote class="pull-quote">
+              “Turning Muğla’s living sustainability and Erasmus+ non-formal learning into lasting opportunities empowers young people to build a greener, more connected Europe.”
+            </blockquote>
+          </div>
+        </div>
+
+        <!-- Leadership & Focus Areas (Open 4-Col Top Hairline Layout) -->
+        <h2 class="section-title">Leadership &amp; Focus Areas</h2>
+        <div class="open-4" style="margin-bottom:52px;">
+          <div class="top-line-item-subtle">
+            <h3 style="font-size:15.5px; font-weight:700; margin-bottom:4px;">International Youth Mobility</h3>
+            <p style="font-size:13.5px; color:var(--text-muted);">Coordinating cross-border Erasmus+ youth participation and dialogue.</p>
+          </div>
+          <div class="top-line-item-subtle">
+            <h3 style="font-size:15.5px; font-weight:700; margin-bottom:4px;">Sustainable Development &amp; Green Campuses</h3>
+            <p style="font-size:13.5px; color:var(--text-muted);">Advancing eco-conscious habits inside student and local communities.</p>
+          </div>
+          <div class="top-line-item-subtle">
+            <h3 style="font-size:15.5px; font-weight:700; margin-bottom:4px;">Non-Formal Education</h3>
+            <p style="font-size:13.5px; color:var(--text-muted);">Championing participatory workshops and peer-to-peer learning.</p>
+          </div>
+          <div class="top-line-item-subtle">
+            <h3 style="font-size:15.5px; font-weight:700; margin-bottom:4px;">Digital &amp; Community Outreach</h3>
+            <p style="font-size:13.5px; color:var(--text-muted);">Strengthening transparent storytelling and European NGO networking.</p>
+          </div>
+        </div>
+
+        <!-- Open Vertical Timeline (NO boxed cards) -->
+        <h2 class="section-title">Previous Erasmus+ Experience</h2>
+        <div class="timeline" style="max-width:780px;">
+          <div class="timeline-item">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:6px;">
+              <span class="mono" style="font-size:12px; color:var(--accent-text); font-weight:600;">15 – 24 December 2025</span>
+              <span class="pill-code">Role: Participant</span>
+            </div>
+            <h3 style="font-size:19px; font-weight:700; margin-bottom:3px;">Charting Success — Erasmus+ Youth Project</h3>
+            <div style="font-size:13.5px; color:var(--text-muted); margin-bottom:8px;">Çeşme, İzmir, Türkiye</div>
+            <p class="prose" style="font-size:14.5px;">Participated in intercultural dialogue, teamwork, personal development, and European youth networking through structured non-formal learning sessions.</p>
+          </div>
+
+          <div class="timeline-item">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:6px;">
+              <span class="mono" style="font-size:12px; color:var(--accent-text); font-weight:600;">3 – 12 November 2025</span>
+              <span class="pill-code">Role: Participant</span>
+            </div>
+            <h3 style="font-size:19px; font-weight:700; margin-bottom:3px;">Erasmus+ Youth Project</h3>
+            <div style="font-size:13.5px; color:var(--text-muted); margin-bottom:8px;">Antalya, Türkiye</div>
+            <p class="prose" style="font-size:14.5px;">Built practical non-formal learning experience, collaborative problem-solving skills, and cross-border understanding alongside international peers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         7. #PARTNER — Open Contact Directory + 1 Refined Inquiry Form Panel
+         ======================================================================= -->
+    <section id="view-partner" class="page-view" data-view="partner">
+      <div class="container">
+        <div class="page-header">
+          <div class="eyebrow">Cooperation &amp; Contact</div>
+          <h1 class="page-title">Join &amp; <span class="serif-accent">Partner</span> With Us</h1>
+          <p class="page-lead">Connect with E Plus Youth Association to exchange Partner Information Forms and co-develop Erasmus+ or ESC initiatives.</p>
+        </div>
+
+        <div class="open-2" style="align-items:start;">
+          <!-- Left Column: Open, Un-boxed Contact Directory -->
+          <div>
+            <p class="prose" style="margin-bottom:26px;">
+              Whether you are looking for a reliable Turkish sending or hosting partner, planning a KA210-YOU grassroots concept, or inviting youth perspectives into a European consortium, we welcome direct outreach.
+            </p>
+
+            <div class="kv-list" style="margin-bottom:28px;">
+              <div class="kv-row">
+                <span class="kv-key">Email</span>
+                <span class="kv-val"><a href="mailto:eplusyouthassociation@gmail.com" class="text-link">eplusyouthassociation@gmail.com</a></span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-key">Website</span>
+                <span class="kv-val"><a href="https://eplusyouthassociation.com.tr/" target="_blank" rel="noopener noreferrer" class="text-link">E Plus Youth Association ↗</a></span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-key">Instagram</span>
+                <span class="kv-val"><a href="https://www.instagram.com/e_plus_youth_assiciation/" target="_blank" rel="noopener noreferrer" class="text-link">@e_plus_youth_assiciation ↗</a></span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-key">Facebook</span>
+                <span class="kv-val"><a href="https://www.facebook.com/people/E-Plus-Youth-Association/61596165359805/" target="_blank" rel="noopener noreferrer" class="text-link">E Plus Youth Association ↗</a></span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-key">Location &amp; ID</span>
+                <span class="kv-val">Muğla, Türkiye · <span class="mono">E10449847</span></span>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:12px;">
+              <button type="button" class="btn-gold" data-download-pif style="height:44px; padding:0 20px;">Download PIF (PDF)</button>
+              <button type="button" class="btn-outline" id="openPifModalBtn">Preview PIF Brochure</button>
+            </div>
+          </div>
+
+          <!-- Right Column: ONE Refined Subtle Bordered Form Panel -->
+          <form id="inquiryForm" class="form-panel" novalidate>
+            <h2 style="font-size:20px; font-weight:700; margin-bottom:6px;">Partnership Inquiry</h2>
+            <p style="font-size:13.5px; color:var(--text-muted); margin-bottom:22px;">Prepare a structured cooperation draft ready to open in your email client.</p>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="fOrg">Organisation Name *</label>
+                <input id="fOrg" type="text" required placeholder="Your NGO / Institution" />
+              </div>
+              <div class="field">
+                <label for="fCountry">Country</label>
+                <input id="fCountry" type="text" placeholder="e.g. Italy, Germany, Poland" />
+              </div>
+              <div class="field full">
+                <label for="fEmail">Contact Email *</label>
+                <input id="fEmail" type="email" required placeholder="name@organisation.eu" />
+              </div>
+              <div class="field full">
+                <label for="fTrack">Programme Track</label>
+                <select id="fTrack">
+                  <option value="KA152-YOU Youth Exchange">KA152-YOU Youth Exchange</option>
+                  <option value="KA153-YOU Mobility of Youth Workers">KA153-YOU Mobility of Youth Workers</option>
+                  <option value="KA210-YOU Small-Scale Partnership">KA210-YOU Small-Scale Partnership</option>
+                  <option value="KA220-YOU Cooperation Partnership">KA220-YOU Cooperation Partnership</option>
+                  <option value="ESC Volunteering">ESC Volunteering</option>
+                  <option value="General Partnership">General Partnership</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="fMsg">Message *</label>
+                <textarea id="fMsg" required placeholder="Share your project idea, timeline, and partnership expectations..."></textarea>
+              </div>
+            </div>
+
+            <div style="margin-top:18px;">
+              <button type="submit" class="btn-primary" style="width:100%;">Prepare Email Draft →</button>
+            </div>
+
+            <div id="inquiryConfirm" class="confirm-inline" role="status">
+              <span style="font-size:13.5px; font-weight:600;">Inquiry draft ready for <span class="mono">eplusyouthassociation@gmail.com</span>.</span>
+              <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                <a id="mailtoAction" class="btn-primary" href="mailto:eplussyouthassociation@gmail.com" style="height:36px; font-size:13px;">Open in Email Client</a>
+                <button id="copyMsgAction" type="button" class="btn-outline" style="height:36px; font-size:13px;">Copy Message</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       MINIMAL FOOTER (Subtle TR+EU Flags, ZERO Phone Numbers)
+       ========================================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span class="flag-pair" data-flag-pair="18"></span>
+        <span>© 2026 E Plus Youth Association</span>
       </div>
 
-      <div>
-       <strong>Email EPYA</strong>
-       <small>eplusyouthassociation@gmail.com</small>
-      </div>
-      <span class="contact-arrow">↗</span>
-     </a>
-
-     <!-- INSTAGRAM -->
-     <a class="contact-card"
-        href="https://www.instagram.com/e_plus_youth_assiciation/"
-        target="_blank" rel="noopener">
-
-      <div class="contact-icon">
-       <svg viewBox="0 0 24 24">
-        <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.5-3a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/>
-       </svg>
-      </div>
-
-      <div>
-       <strong>Instagram</strong>
-       <small>Follow our activities and updates</small>
-      </div>
-      <span class="contact-arrow">↗</span>
-     </a>
-
-     <!-- FACEBOOK -->
-     <a class="contact-card"
-        href="https://www.facebook.com/profile.php?id=61596165359805"
-        target="_blank" rel="noopener">
-
-      <div class="contact-icon">
-       <svg viewBox="0 0 24 24">
-        <path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.3v3h2.8v8z"/>
-       </svg>
-      </div>
-
-      <div>
-       <strong>Facebook</strong>
-       <small>Visit EPYA on Facebook</small>
-      </div>
-      <span class="contact-arrow">↗</span>
-     </a>
-
+      <nav class="footer-nav" aria-label="Footer Navigation">
+        <a href="https://eplusyouthassociation.com.tr/" target="_blank" rel="noopener noreferrer">Website</a>
+        <a href="https://www.instagram.com/e_plus_youth_assiciation/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.facebook.com/people/E-Plus-Youth-Association/61596165359805/" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="mailto:eplussyouthassociation@gmail.com">eplusyouthassociation@gmail.com</a>
+      </nav>
     </div>
+  </footer>
 
-    <!-- LOCATION -->
-    <a class="location-card"
-       href="https://www.google.com/maps/search/?api=1&query=Mugla%2C+Turkiye"
-       target="_blank" rel="noopener">
+  <!-- =========================================================================
+       ULTRA-STYLISH 2-PAGE PIF BROCHURE PREVIEW MODAL
+       ========================================================================= -->
+  <div id="pifModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pifModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <strong id="pifModalTitle" style="font-size:15px;">Partner Information Form Brochure — EPYA_PIF_2026.pdf</strong>
+        <button id="closePifModalBtn" class="theme-btn" type="button" aria-label="Close preview" style="padding:0 10px;">✕</button>
+      </div>
+      <div class="modal-body">
+        <!-- A4 Page 1 -->
+        <div class="pif-sheet">
+          <div class="pif-hero-band">
+            <div style="display:flex; align-items:center; gap:14px;">
+              <div style="width:44px;height:44px;border-radius:10px;background:#D9A01C;color:#0B3023;display:grid;place-items:center;font-weight:800;font-size:17px;flex-shrink:0;">E+</div>
+              <div>
+                <div style="font-size:17px; font-weight:800; letter-spacing:0.02em; color:#FFFFFF;">PARTNER INFORMATION FORM</div>
+                <div style="font-size:11px; color:#D1E5DC;">E Plus Youth Association (E Plus Gençlik Derneği) &nbsp;|&nbsp; Muğla, Türkiye</div>
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column; align-items:flex-end; gap:8px;">
+              <span class="flag-pair" data-flag-pair="22"></span>
+              <span style="font-family:var(--font-mono); font-size:10.5px; font-weight:600; color:#FBBF24; border:1px solid #D9A01C; padding:3px 10px; border-radius:999px;">OID: E10449847</span>
+            </div>
+          </div>
+          <div class="pif-content">
+            <div>
+              <div class="pif-sec-h">01. Organisation Identity</div>
+              <table class="pif-tbl">
+                <tr><td>Full Legal Name (TR)</td><td>E Plus Gençlik Derneği</td></tr>
+                <tr><td>English Name &amp; Acronym</td><td>E Plus Youth Association (EPYA)</td></tr>
+                <tr><td>EU Organisation ID (OID)</td><td><strong>E10449847</strong></td></tr>
+                <tr><td>Location &amp; Registration</td><td>Local Government Office, Muğla, Türkiye (Non-Profit Youth Association)</td></tr>
+                <tr><td>Official Email</td><td><a href="mailto:eplusyouthassociation@gmail.com">eplusyouthassociation@gmail.com</a></td></tr>
+                <tr><td>Website</td><td><a href="https://eplusyouthassociation.com.tr/" target="_blank" rel="noopener noreferrer">E Plus Youth Association (eplusyouthassociation.com.tr)</a></td></tr>
+                <tr><td>Instagram</td><td><a href="https://www.instagram.com/e_plus_youth_assiciation/" target="_blank" rel="noopener noreferrer">@e_plus_youth_assiciation</a></td></tr>
+                <tr><td>Facebook</td><td><a href="https://www.facebook.com/people/E-Plus-Youth-Association/61596165359805/" target="_blank" rel="noopener noreferrer">E Plus Youth Association</a></td></tr>
+              </table>
+            </div>
 
-     <div class="location-icon">📍</div>
-     <div>
-      <strong>Our Location</strong>
-      <span>Muğla, Türkiye 🇹🇷</span>
-      <br>
-      <span>Explore our location on Google Maps ↗</span>
-     </div>
-    </a>
+            <div>
+              <div class="pif-sec-h">02. Executive Profile, Mission &amp; Vision</div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:18px; border-left:0; padding-top:2px;">
+                <div>
+                  <strong style="color:#0B3023; font-size:11px; text-transform:uppercase; letter-spacing:0.05em;">Mission</strong>
+                  <p style="margin-top:4px; color:#2B4239;">To equip young people with green competencies, responsible digital literacy, intercultural fluency, and civic confidence through high-quality non-formal education and Erasmus+ mobility.</p>
+                </div>
+                <div style="border-left:1.5px solid #15803D; padding-left:14px;">
+                  <strong style="color:#0B3023; font-size:11px; text-transform:uppercase; letter-spacing:0.05em;">Vision</strong>
+                  <p style="margin-top:4px; color:#2B4239;">A connected, inclusive, and climate-resilient Europe where young citizens from coastal and regional communities participate as equal builders of sustainable futures.</p>
+                </div>
+              </div>
+            </div>
 
-   </div>
+            <div>
+              <div class="pif-sec-h">03. Legal Representative &amp; President</div>
+              <div style="display:flex; align-items:center; gap:14px; margin-bottom:10px;">
+                <div style="width:42px;height:42px;border-radius:50%;background:#0B3023;color:#FBBF24;display:grid;place-items:center;font-family:var(--font-serif);font-style:italic;font-size:18px;font-weight:700;flex-shrink:0;">NA</div>
+                <div>
+                  <div style="font-size:13px; font-weight:800; color:#0B3023;">Naeem Abbas</div>
+                  <div style="font-size:11px; color:#51635C;">Founder &amp; President &nbsp;|&nbsp; Student at Muğla Sıtkı Koçman University (MSKU), Muğla</div>
+                </div>
+              </div>
+              <table class="pif-tbl">
+                <tr><td>Charting Success — Erasmus+</td><td>Çeşme, İzmir, Türkiye &nbsp;|&nbsp; 15–24 December 2025 &nbsp;|&nbsp; Role: Participant</td></tr>
+                <tr><td>Erasmus+ Youth Project</td><td>Antalya, Türkiye &nbsp;|&nbsp; 3–12 November 2025 &nbsp;|&nbsp; Role: Participant</td></tr>
+              </table>
+            </div>
+          </div>
+          <div class="pif-foot">
+            <span>eplusyouthassociation@gmail.com &nbsp;|&nbsp; eplusyouthassociation.com.tr</span>
+            <span>Page 1 of 2</span>
+          </div>
+        </div>
 
+        <!-- A4 Page 2 -->
+        <div class="pif-sheet">
+          <div class="pif-ribbon">
+            <strong style="font-size:12px; letter-spacing:0.04em;">EPYA &nbsp;|&nbsp; Strategic Priorities, Tracks &amp; Partnership</strong>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span class="flag-pair" data-flag-pair="18"></span>
+              <span style="font-family:var(--font-mono); font-size:10px; color:#FBBF24;">OID: E10449847</span>
+            </div>
+          </div>
+          <div class="pif-content">
+            <div>
+              <div class="pif-sec-h">04. Six Strategic Focus Pillars</div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px 22px; font-size:11px;">
+                <div style="border-bottom:1px solid #D0DDD6; padding-bottom:6px;"><strong style="color:#0B3023;">01 Green Infrastructure &amp; Climate Action</strong><br/><span style="color:#51635C;">Eco-friendly urban planning, cycling routes, green campuses.</span></div>
+                <div style="border-bottom:1px solid #D0DDD6; padding-bottom:6px;"><strong style="color:#0B3023;">02 Circular Economy &amp; Sustainable Living</strong><br/><span style="color:#51635C;">Climate literacy, zero-waste habits, coastal stewardship.</span></div>
+                <div style="border-bottom:1px solid #D0DDD6; padding-bottom:6px;"><strong style="color:#0B3023;">03 Sustainable Tourism &amp; Heritage</strong><br/><span style="color:#51635C;">Low-impact regional travel and responsible hospitality.</span></div>
+                <div style="border-bottom:1px solid #D0DDD6; padding-bottom:6px;"><strong style="color:#0B3023;">04 Digital Technology &amp; AI Literacy</strong><br/><span style="color:#51635C;">Digital fluency, ethical AI education, online safety.</span></div>
+                <div style="border-bottom:1px solid #D0DDD6; padding-bottom:6px;"><strong style="color:#0B3023;">05 Social Inclusion &amp; Equal Opportunity</strong><br/><span style="color:#51635C;">Intercultural dialogue, human rights, youth wellbeing.</span></div>
+                <div style="border-bottom:1px solid #D0DDD6; padding-bottom:6px;"><strong style="color:#0B3023;">06 Civic Leadership &amp; Participation</strong><br/><span style="color:#51635C;">Democratic engagement and youth-led community action.</span></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="pif-sec-h">05. Erasmus+ &amp; ESC Programme Tracks</div>
+              <table class="pif-tbl">
+                <thead><tr><th>Track Code</th><th>Programme Action &amp; Focus</th></tr></thead>
+                <tbody>
+                  <tr><td>KA152-YOU</td><td>Youth Exchanges — short-term intercultural learning (ages 13–30)</td></tr>
+                  <tr><td>KA153-YOU</td><td>Mobility of Youth Workers — training courses, seminars, study visits</td></tr>
+                  <tr><td>KA210-YOU</td><td>Small-Scale Partnerships — grassroots 6–24 month collaborations</td></tr>
+                  <tr><td>KA220-YOU</td><td>Cooperation Partnerships — strategic 12–36 month consortia</td></tr>
+                  <tr><td>ESC</td><td>European Solidarity Corps — individual &amp; team volunteering (18–30)</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div>
+              <div class="pif-sec-h">06. Why Partner With EPYA</div>
+              <p style="font-size:11.2px; color:#2B4239; margin-bottom:10px;">
+                Based in Muğla—where Cittaslow calm living, protected pine forests, and turquoise bays model everyday sustainability—EPYA pairs Aegean hospitality with reliable EU-aligned governance.
+              </p>
+              <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px; font-size:10.8px;">
+                <div style="border-top:2px solid #15803D; padding-top:5px;"><strong>Living Classroom</strong><br/><span style="color:#51635C;">Fethiye, Marmaris &amp; Bodrum coastal models.</span></div>
+                <div style="border-top:2px solid #15803D; padding-top:5px;"><strong>Youth Energy</strong><br/><span style="color:#51635C;">Active university &amp; local youth network.</span></div>
+                <div style="border-top:2px solid #15803D; padding-top:5px;"><strong>EU Readiness</strong><br/><span style="color:#51635C;">Registered OID E10449847 &amp; clear documentation.</span></div>
+              </div>
+            </div>
+
+            <div style="background:#0B3023; color:#F2F7F5; border-left:4px solid #D9A01C; border-radius:6px; padding:14px 18px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; font-size:11px;">
+              <div>
+                <div style="font-weight:800; color:#FBBF24; letter-spacing:0.05em; text-transform:uppercase; font-size:10px; margin-bottom:4px;">07. Official Channels &amp; Partnership Contact</div>
+                <div>Email: <a href="mailto:eplusyouthassociation@gmail.com" style="color:#FFFFFF; text-decoration:underline;">eplusyouthassociation@gmail.com</a></div>
+                <div>Website: <a href="https://eplusyouthassociation.com.tr/" target="_blank" rel="noopener noreferrer" style="color:#6EE7B7; text-decoration:underline;">E Plus Youth Association</a></div>
+              </div>
+              <div style="text-align:right;">
+                <div>Instagram: <a href="https://www.instagram.com/e_plus_youth_assiciation/" target="_blank" rel="noopener noreferrer" style="color:#6EE7B7; text-decoration:underline;">@e_plus_youth_assiciation</a></div>
+                <div>Facebook: <a href="https://www.facebook.com/people/E-Plus-Youth-Association/61596165359805/" target="_blank" rel="noopener noreferrer" style="color:#6EE7B7; text-decoration:underline;">E Plus Youth Association</a></div>
+              </div>
+            </div>
+          </div>
+          <div class="pif-foot">
+            <span>eplusyouthassociation@gmail.com &nbsp;|&nbsp; eplusyouthassociation.com.tr</span>
+            <span>Page 2 of 2</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button id="printPifBtn" class="btn-outline" type="button" style="height:40px;">Print / Save as PDF</button>
+        <button class="btn-gold" type="button" data-download-pif style="height:40px;">Download PDF</button>
+      </div>
+    </div>
   </div>
 
-  <div class="contact-bottom">
-   EPYA · E Plus Youth Association · E Plus Gençlik Derneği
-  </div>
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
- </div>
-</section>
+  <!-- =========================================================================
+       APPLICATION SCRIPT — SELF-CONTAINED
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
 
-</main>
+      /* -----------------------------------------------------------------------
+         1. MATHEMATICALLY ACCURATE TURKISH & EU INLINE SVG FLAGS
+         ----------------------------------------------------------------------- */
+      function turkishFlagSVG(h) {
+        const w = Math.round(h * 1.5);
+        return `<svg class="flag-svg" width="${w}" height="${h}" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flag of Türkiye">
+          <rect width="300" height="200" fill="#E30A17"/>
+          <circle cx="112" cy="100" r="50" fill="#FFFFFF"/>
+          <circle cx="124" cy="100" r="40" fill="#E30A17"/>
+          <polygon fill="#FFFFFF" points="168,100 183,95 188,80 193,95 208,100 196,109 200,124 188,115 176,124 180,109" transform="rotate(-18 188 100)"/>
+        </svg>`;
+      }
 
-<!-- FOOTER -->
+      function euFlagSVG(h) {
+        const w = Math.round(h * 1.5);
+        const stars = [];
+        for (let i = 0; i < 12; i++) {
+          const ang = (i * 30 - 90) * Math.PI / 180;
+          const cx = 150 + 66.6 * Math.cos(ang);
+          const cy = 100 + 66.6 * Math.sin(ang);
+          const pts = [];
+          for (let j = 0; j < 10; j++) {
+            const r = j % 2 === 0 ? 11.2 : 4.3;
+            const a = (j * 36 - 90) * Math.PI / 180;
+            pts.push(`${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`);
+          }
+          stars.push(`<polygon points="${pts.join(' ')}" fill="#FFCC00"/>`);
+        }
+        return `<svg class="flag-svg" width="${w}" height="${h}" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flag of the European Union">
+          <rect width="300" height="200" fill="#003399"/>
+          ${stars.join('')}
+        </svg>`;
+      }
 
-<footer>
- <div class="container">
+      document.querySelectorAll('[data-flag-pair]').forEach(el => {
+        const h = parseInt(el.getAttribute('data-flag-pair'), 10) || 18;
+        el.innerHTML = turkishFlagSVG(h) + euFlagSVG(h);
+      });
 
-  <div class="footer-grid">
+      /* -----------------------------------------------------------------------
+         2. TOAST & COPY HELPER
+         ----------------------------------------------------------------------- */
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3200);
+      }
 
-   <div>
-    <div class="footer-title">EPYA | E Plus Youth Association</div>
-    <p>
-     A non-profit youth association based in Muğla, Türkiye,
-     working towards environmental sustainability, youth
-     empowerment and international cooperation.
-    </p>
+      function copyText(text, label) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(label || 'Copied to clipboard.');
+        } catch (_) {
+          showToast('Copy failed. Please copy manually.');
+        }
+        document.body.removeChild(ta);
+      }
 
-    <div class="social-footer">
-     <a href="https://www.instagram.com/e_plus_youth_assiciation/" target="_blank" rel="noopener">IG</a>
-     <a href="https://www.facebook.com/profile.php?id=61596165359805" target="_blank" rel="noopener">f</a>
-     <a href="https://mail.google.com/mail/?view=cm&fs=1&to=eplusyouthassociation@gmail.com" target="_blank" rel="noopener">✉</a>
-    </div>
-   </div>
+      /* -----------------------------------------------------------------------
+         3. DARK / LIGHT THEME TOGGLE
+         ----------------------------------------------------------------------- */
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+      const themeLabel = document.getElementById('themeLabel');
 
-   <div>
-    <h4>Explore EPYA</h4>
-    <div class="footer-links">
-     <a href="#about">About Us</a>
-     <a href="#focus">Our Focus</a>
-     <a href="#erasmus">Erasmus+</a>
-     <a href="#mugla">Muğla</a>
-     <a href="#president">President</a>
-     <a href="#" onclick="downloadPIF(event)">Download PIF</a>
-    </div>
-   </div>
+      function applyTheme(theme) {
+        const t = theme === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+        try { localStorage.setItem('epya_theme_v4', t); } catch (_) {}
+        if (themeLabel) themeLabel.textContent = t === 'dark' ? 'Light' : 'Dark';
+        if (themeIcon) {
+          themeIcon.innerHTML = t === 'dark'
+            ? '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>'
+            : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+        }
+      }
 
-   <div>
-    <h4>Contact & Organisation</h4>
-    <div class="footer-links">
-     <a href="https://mail.google.com/mail/?view=cm&fs=1&to=eplusyouthassociation@gmail.com" target="_blank">Email EPYA</a>
-     <a href="https://www.instagram.com/e_plus_youth_assiciation/" target="_blank">Instagram</a>
-     <a href="https://www.facebook.com/profile.php?id=61596165359805" target="_blank">Facebook</a>
-     <span>Muğla, Türkiye 🇹🇷</span>
-     <span>OID: E10449847</span>
-    </div>
-   </div>
+      let savedTheme = 'dark';
+      try { savedTheme = localStorage.getItem('epya_theme_v4') || 'dark'; } catch (_) {}
+      applyTheme(savedTheme);
+      if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+          applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+        });
+      }
 
-  </div>
+      /* -----------------------------------------------------------------------
+         4. HASH ROUTING & MOBILE DRAWER
+         ----------------------------------------------------------------------- */
+      const ROUTES = ['home', 'about', 'focus', 'programs', 'mugla', 'president', 'partner'];
+      const mobileToggle = document.getElementById('mobileToggle');
+      const mobileDrawer = document.getElementById('mobileDrawer');
 
-  <div class="copyright">
-   <span>© <span id="year"></span> EPYA – E Plus Youth Association. All Rights Reserved.</span>
-   <span>Youth • Environment • Europe · Muğla, Türkiye</span>
-  </div>
+      function navigate(route) {
+        const clean = ROUTES.includes(route) ? route : 'home';
+        document.querySelectorAll('.page-view').forEach(sec => sec.classList.toggle('active', sec.dataset.view === clean));
+        document.querySelectorAll('.main-nav a, .mobile-drawer a').forEach(a => a.classList.toggle('active', a.dataset.route === clean));
+        if (mobileDrawer) {
+          mobileDrawer.classList.remove('open');
+          if (mobileToggle) mobileToggle.setAttribute('aria-expanded', 'false');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (clean === 'home') initHomeYouthPhoto();
+        if (clean === 'programs') initProgramsPhoto();
+        if (clean === 'mugla') loadMuglaPhotos();
+      }
 
- </div>
-</footer>
+      document.querySelectorAll('[data-route]').forEach(el => {
+        el.addEventListener('click', () => {
+          const r = el.getAttribute('data-route');
+          if (r) {
+            if (window.location.hash !== '#' + r) window.location.hash = '#' + r;
+            navigate(r);
+          }
+        });
+      });
 
-<script>
-document.getElementById("year").textContent = new Date().getFullYear();
+      window.addEventListener('hashchange', () => navigate((window.location.hash || '#home').replace('#', '')));
 
-/* MOBILE MENU */
-document.querySelectorAll("nav a").forEach(link=>{
- link.addEventListener("click",()=>{
-  document.querySelector("nav").classList.remove("open");
- });
-});
+      if (mobileToggle && mobileDrawer) {
+        mobileToggle.addEventListener('click', () => {
+          const open = mobileDrawer.classList.toggle('open');
+          mobileToggle.setAttribute('aria-expanded', String(open));
+        });
+      }
 
-/* PIF PDF DOWNLOAD */
-function downloadPIF(event){
- if(event) event.preventDefault();
+      /* -----------------------------------------------------------------------
+         5. STRICT YOUTH-ONLY PHOTO ENGINE (Probes Local Files, Upload & Blacklist)
+         ----------------------------------------------------------------------- */
+      const HARD_BLACKLIST = /\b(africa|african|ecowas|nigeria|kenya|uganda|ghana|ethiopia|zambia|rwanda|senegal|cameroon|tanzania|congo|south africa|minister|ministry|ambassador|parliament|senate|commission|delegate|summit|council|diplomat|secretary|director|president|mayor|governor|ceo|elder|senior|older|adult|official|plenary|auditorium|lecture|podium|panel|keynote|conference hall|symposium|military|logo|flag of|map|diagram|document|poster|seal|chart|building exterior)\b/i;
 
- if(!window.jspdf || !window.jspdf.jsPDF){
-  alert("PDF generator could not load. Please check your internet connection.");
-  return;
- }
+      function probeImage(src) {
+        return new Promise(resolve => {
+          const test = new Image();
+          test.onload = () => resolve(src);
+          test.onerror = () => resolve(null);
+          test.src = src;
+        });
+      }
 
- const {jsPDF}=window.jspdf;
- const pdf=new jsPDF("p","mm","a4");
+      async function fetchStrictYouthCommons(queries, limit) {
+        const results = [];
+        const seen = new Set();
+        for (const q of queries) {
+          try {
+            const api = `https://commons.wikimedia.org/w/api.php?action=query&origin=*&format=json&generator=search&gsrnamespace=6&gsrlimit=${limit}&gsrsearch=${encodeURIComponent(q)}&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1400`;
+            const res = await fetch(api);
+            if (!res.ok) continue;
+            const data = await res.json();
+            const pages = data.query && data.query.pages ? Object.values(data.query.pages) : [];
+            for (const p of pages) {
+              const info = p.imageinfo && p.imageinfo[0];
+              if (!info) continue;
+              const url = info.thumburl || info.url || '';
+              if (!url || seen.has(url)) continue;
+              const ratio = info.width && info.height ? info.width / info.height : 0;
+              if (info.mime !== 'image/jpeg' || info.width < 800 || ratio < 1.15 || ratio > 2.2) continue;
+              const meta = info.extmetadata || {};
+              const hay = [
+                p.title || '',
+                (meta.ImageDescription && meta.ImageDescription.value) || '',
+                (meta.Categories && meta.Categories.value) || ''
+              ].join(' ').replace(/<[^>]+>/g, ' ');
+              if (HARD_BLACKLIST.test(hay)) continue;
+              seen.add(url);
+              results.push(url);
+            }
+          } catch (_) {}
+          if (results.length >= 8) break;
+        }
+        return results;
+      }
 
- const green=[17,65,43];
- const pale=[235,244,232];
- const dark=[43,57,45];
- const margin=17;
- const width=210;
- const content=176;
- let y=20;
+      function applyImgSrc(imgEl, src) {
+        if (!imgEl || !src) return;
+        imgEl.classList.remove('loaded');
+        imgEl.onload = () => imgEl.classList.add('loaded');
+        imgEl.src = src;
+      }
 
- function checkPage(height=15){
-  if(y+height>275){
-   pdf.addPage();
-   y=20;
-  }
- }
+      function wirePhotoUpload(btnId, inputId, storageKey, imgEl, successMsg) {
+        const btn = document.getElementById(btnId);
+        const inp = document.getElementById(inputId);
+        if (!btn || !inp || !imgEl) return;
+        btn.addEventListener('click', () => inp.click());
+        inp.addEventListener('change', () => {
+          const file = inp.files && inp.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            const dataUrl = String(reader.result || '');
+            try { localStorage.setItem(storageKey, dataUrl); } catch (_) {}
+            applyImgSrc(imgEl, dataUrl);
+            showToast(successMsg);
+          };
+          reader.readAsDataURL(file);
+        });
+      }
 
- function heading(text){
-  checkPage(20);
-  pdf.setFillColor(...pale);
-  pdf.roundedRect(margin,y,content,9,1,1,"F");
-  pdf.setFont("helvetica","bold");
-  pdf.setFontSize(10);
-  pdf.setTextColor(...green);
-  pdf.text(text,margin+4,y+6);
-  y+=15;
- }
+      // Home youth photo
+      let homePhotoStarted = false;
+      const homeYouthImg = document.getElementById('homeYouthImg');
+      async function initHomeYouthPhoto() {
+        if (homePhotoStarted || !homeYouthImg) return;
+        homePhotoStarted = true;
+        try {
+          const saved = localStorage.getItem('epya_custom_home_photo');
+          if (saved) { applyImgSrc(homeYouthImg, saved); return; }
+        } catch (_) {}
+        const localHit = (await probeImage('./epya-home-youth.jpg')) || (await probeImage('./epya-home-youth.png'));
+        if (localHit) { applyImgSrc(homeYouthImg, localHit); return; }
+        const found = await fetchStrictYouthCommons([
+          'Erasmus students university campus Europe',
+          'university students collaborating laptop campus park',
+          'Erasmus Student Network students group'
+        ], 15);
+        if (found.length) applyImgSrc(homeYouthImg, found[0]);
+      }
+      wirePhotoUpload('homeChangePhotoBtn', 'homeUploadInput', 'epya_custom_home_photo', homeYouthImg, 'Home student photo updated!');
 
- function field(label,value){
-  pdf.setFont("helvetica","bold");
-  pdf.setFontSize(9);
-  const lines=pdf.splitTextToSize(value,content-65);
-  checkPage(Math.max(12,lines.length*5+8));
+      // Programs photo
+      let programsStarted = false;
+      let programsList = [];
+      let programsIdx = 0;
+      const programsPhotoImg = document.getElementById('programsPhotoImg');
+      async function initProgramsPhoto() {
+        if (programsStarted || !programsPhotoImg) return;
+        programsStarted = true;
+        try {
+          const saved = localStorage.getItem('epya_custom_programs_photo');
+          if (saved) { applyImgSrc(programsPhotoImg, saved); return; }
+        } catch (_) {}
+        const localHit = (await probeImage('./epya-programs-erasmus.jpg')) || (await probeImage('./epya-programs-erasmus.png'));
+        if (localHit) { applyImgSrc(programsPhotoImg, localHit); return; }
+        programsList = await fetchStrictYouthCommons([
+          'Erasmus youth exchange group smiling',
+          'Erasmus Student Network students campus',
+          'European university students outdoors group'
+        ], 15);
+        if (programsList.length) applyImgSrc(programsPhotoImg, programsList[0]);
+      }
+      wirePhotoUpload('programsChangePhotoBtn', 'programsUploadInput', 'epya_custom_programs_photo', programsPhotoImg, 'Programs photo updated!');
 
-  pdf.setTextColor(...green);
-  pdf.text(label,margin+2,y);
+      const programsNextPhotoBtn = document.getElementById('programsNextPhotoBtn');
+      if (programsNextPhotoBtn) {
+        programsNextPhotoBtn.addEventListener('click', () => {
+          if (programsList.length > 1) {
+            programsIdx = (programsIdx + 1) % programsList.length;
+            applyImgSrc(programsPhotoImg, programsList[programsIdx]);
+          } else {
+            showToast('Use "Change Photo" to add your own Erasmus+ youth picture.');
+          }
+        });
+      }
 
-  pdf.setFont("helvetica","normal");
-  pdf.setTextColor(...dark);
-  pdf.text(lines,margin+65,y);
+      // President optional portrait upload
+      const presidentPortraitImg = document.getElementById('presidentPortraitImg');
+      try {
+        const savedPortrait = localStorage.getItem('epya_president_portrait');
+        if (savedPortrait && presidentPortraitImg) applyImgSrc(presidentPortraitImg, savedPortrait);
+      } catch (_) {}
+      wirePhotoUpload('uploadPortraitBtn', 'portraitUploadInput', 'epya_president_portrait', presidentPortraitImg, 'President portrait updated!');
 
-  y+=Math.max(9,lines.length*5+3);
-  pdf.setDrawColor(220,230,220);
-  pdf.line(margin,y-3,width-margin,y-3);
- }
+      // Muğla strictly 3 coastal photos (Wikipedia REST v1)
+      let muglaStarted = false;
+      const MUGLA_CITIES = { fethiye: 'Fethiye', marmaris: 'Marmaris', bodrum: 'Bodrum' };
+      async function loadMuglaPhotos() {
+        if (muglaStarted) return;
+        muglaStarted = true;
+        for (const [key, title] of Object.entries(MUGLA_CITIES)) {
+          const frame = document.querySelector(`[data-city-frame="${key}"]`);
+          const img = frame ? frame.querySelector('img') : null;
+          if (!img) continue;
+          const cKey = 'epya_mugla_v4_' + key;
+          let url = null;
+          try { url = localStorage.getItem(cKey); } catch (_) {}
+          if (!url) {
+            try {
+              const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`);
+              if (res.ok) {
+                const d = await res.json();
+                url = (d.originalimage && d.originalimage.source) || (d.thumbnail && d.thumbnail.source);
+              }
+            } catch (_) {}
+          }
+          if (url) {
+            img.onload = () => {
+              img.classList.add('loaded');
+              try { localStorage.setItem(cKey, url); } catch (_) {}
+            };
+            img.src = url;
+          }
+        }
+      }
 
- // Header
- pdf.setFillColor(...green);
- pdf.rect(0,0,width,43,"F");
+      /* -----------------------------------------------------------------------
+         6. PARTNERSHIP INQUIRY FORM
+         ----------------------------------------------------------------------- */
+      const inquiryForm = document.getElementById('inquiryForm');
+      const inquiryConfirm = document.getElementById('inquiryConfirm');
+      const mailtoAction = document.getElementById('mailtoAction');
+      const copyMsgAction = document.getElementById('copyMsgAction');
+      let lastDraftText = '';
 
- pdf.setTextColor(255,255,255);
- pdf.setFont("helvetica","bold");
- pdf.setFontSize(19);
- pdf.text("EPYA | E PLUS YOUTH ASSOCIATION",margin,17);
+      if (inquiryForm) {
+        inquiryForm.addEventListener('submit', e => {
+          e.preventDefault();
+          const org = (document.getElementById('fOrg').value || '').trim();
+          const country = (document.getElementById('fCountry').value || '').trim();
+          const email = (document.getElementById('fEmail').value || '').trim();
+          const track = document.getElementById('fTrack').value;
+          const msg = (document.getElementById('fMsg').value || '').trim();
 
- pdf.setFont("helvetica","normal");
- pdf.setFontSize(10);
- pdf.text("PARTNER IDENTIFICATION FORM (PIF)",margin,26);
- pdf.text("E Plus Genclik Dernegi | Mugla, Turkiye",margin,34);
+          if (!org || !email || !msg) {
+            showToast('Please enter Organisation Name, Contact Email, and Message.');
+            return;
+          }
+          lastDraftText = `Organisation: ${org}\nCountry: ${country || '-'}\nContact Email: ${email}\nProgramme Track: ${track}\n\nMessage:\n${msg}`;
+          const subject = encodeURIComponent(`EPYA Partnership Inquiry — ${track} (${org})`);
+          if (mailtoAction) mailtoAction.href = `mailto:eplussyouthassociation@gmail.com?subject=${subject}&body=${encodeURIComponent(lastDraftText)}`;
+          if (inquiryConfirm) inquiryConfirm.classList.add('show');
+          showToast('Partnership inquiry draft ready.');
+        });
+      }
+      if (copyMsgAction) copyMsgAction.addEventListener('click', () => copyText(lastDraftText, 'Inquiry message copied.'));
 
- y=54;
+      /* -----------------------------------------------------------------------
+         7. PIF PREVIEW MODAL
+         ----------------------------------------------------------------------- */
+      const pifModal = document.getElementById('pifModal');
+      const openPifModalBtn = document.getElementById('openPifModalBtn');
+      const closePifModalBtn = document.getElementById('closePifModalBtn');
+      const printPifBtn = document.getElementById('printPifBtn');
 
- heading("1. ORGANISATION INFORMATION");
- field("Full Name:","E Plus Youth Association");
- field("Short Name:","EPYA");
- field("National Legal Name:","E Plus Genclik Dernegi");
- field("Organisation ID:","E10449847");
- field("Legal Status:","Non-Profit Youth Association, Turkiye");
- field("Location:","Mugla, Turkiye");
- field("Website:","https://eplusyouthassociation.com.tr/");
- field("Email:","eplusyouthassociation@gmail.com");
- field("Instagram:","https://www.instagram.com/e_plus_youth_assiciation/");
- field("Facebook:","https://www.facebook.com/profile.php?id=61596165359805");
+      if (openPifModalBtn && pifModal) openPifModalBtn.addEventListener('click', () => pifModal.classList.add('open'));
+      if (closePifModalBtn && pifModal) closePifModalBtn.addEventListener('click', () => pifModal.classList.remove('open'));
+      if (pifModal) pifModal.addEventListener('click', e => { if (e.target === pifModal) pifModal.classList.remove('open'); });
+      if (printPifBtn) printPifBtn.addEventListener('click', () => window.print());
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && pifModal && pifModal.classList.contains('open')) pifModal.classList.remove('open');
+      });
 
- heading("2. FOUNDER & PRESIDENT");
- field("Full Name:","Naeem Abbas");
- field("Position:","Founder and President");
- field("Education:","Tourism Management student at Mugla Sitki Kocman University, with tourism-related education and experience.");
- field("Relevant Experience:","Erasmus+ youth project experience in Antalya and Cesme.");
- field("Professional Interests:","Sustainable tourism, environmental awareness, youth development and international cooperation.");
+      /* -----------------------------------------------------------------------
+         8. ULTRA-STYLISH 2-PAGE PURE-JS %PDF-1.4 BROCHURE GENERATOR
+         ----------------------------------------------------------------------- */
+      function ascii(s) {
+        const m = { 'ğ':'g','Ğ':'G','ş':'s','Ş':'S','ı':'i','İ':'I','ö':'o','Ö':'O','ü':'u','Ü':'U','ç':'c','Ç':'C','–':'-','—':'-','’':"'",'‘':"'",'“':'"','”':'"','•':'-','·':'|' };
+        return String(s || '').replace(/[^\x20-\x7E]/g, c => m[c] || '');
+      }
+      function esc(s) { return ascii(s).replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)'); }
+      function pdfLink(x1, y1, x2, y2, uri) {
+        return `<< /Type /Annot /Subtype /Link /Rect [${x1.toFixed(1)} ${y1.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}] /Border [0 0 0] /A << /S /URI /URI (${esc(uri)}) >> >>`;
+      }
+      // Draw vector Turkish Flag & EU Flag inside PDF
+      function drawFlagsPdf(arr, x, y, h) {
+        const w = h * 1.5;
+        // Turkish flag
+        arr.push(`0.890 0.039 0.090 rg ${x} ${y} ${w} ${h} re f`);
+        arr.push(`1 1 1 rg`);
+        // Circle approximation via 12-gon for crescent
+        const drawCircle = (cx, cy, r) => {
+          const pts = [];
+          for (let i = 0; i < 16; i++) {
+            const a = (i / 16) * Math.PI * 2;
+            pts.push(`${(cx + r * Math.cos(a)).toFixed(2)} ${(cy + r * Math.sin(a)).toFixed(2)} ${i === 0 ? 'm' : 'l'}`);
+          }
+          arr.push(pts.join(' ') + ' h f');
+        };
+        drawCircle(x + w * 0.37, y + h * 0.5, h * 0.25);
+        arr.push(`0.890 0.039 0.090 rg`);
+        drawCircle(x + w * 0.42, y + h * 0.5, h * 0.20);
+        arr.push(`1 1 1 rg`);
+        drawCircle(x + w * 0.64, y + h * 0.5, h * 0.10);
 
- heading("3. ENVIRONMENTAL FOCUS");
- field("Green Environment:","Environmental protection, biodiversity awareness and sustainable lifestyles.");
- field("Circular Economy:","Reuse, recycling, waste reduction and responsible consumption.");
- field("Digital Development:","AI awareness, digital literacy and technology education.");
- field("Social Focus:","Social inclusion and active citizenship.");
- field("Local Commitment:","Environmental awareness and sustainable tourism in Mugla.");
+        // EU flag
+        const ex = x + w + 5;
+        arr.push(`0 0.200 0.600 rg ${ex} ${y} ${w} ${h} re f`);
+        arr.push(`1 0.800 0 rg`);
+        for (let i = 0; i < 12; i++) {
+          const a = (i * 30 - 90) * Math.PI / 180;
+          const sx = ex + w / 2 + h * 0.33 * Math.cos(a);
+          const sy = y + h / 2 + h * 0.33 * Math.sin(a);
+          drawCircle(sx, sy, h * 0.042);
+        }
+      }
 
- heading("4. ERASMUS+ & EUROPEAN SOLIDARITY CORPS");
- field("European Programmes:","Erasmus+ and European Solidarity Corps (ESC).");
- field("KA152:","Youth Exchanges.");
- field("KA153:","Mobility of Youth Workers.");
- field("KA210:","Small-Scale Partnerships.");
- field("KA220:","Cooperation Partnerships.");
- field("ESC:","Solidarity and volunteering opportunities.");
+      function generatePIFPdf() {
+        const p1 = [], a1 = [], p2 = [], a2 = [];
+        const sectionH = (arr, y, txt) => {
+          arr.push(`0.043 0.188 0.137 rg BT /F2 9.5 Tf 40 ${y} Td (${esc(txt)}) Tj ET`);
+          arr.push(`0.816 0.867 0.839 RG 0.9 w 40 ${y - 4} m 555 ${y - 4} l S`);
+          return y - 15;
+        };
+        const footer = (arr, ann, n) => {
+          arr.push('0.816 0.867 0.839 RG 0.7 w 40 42 m 555 42 l S');
+          arr.push('0.318 0.388 0.361 rg BT /F1 8 Tf 40 29 Td (eplussyouthassociation@gmail.com  |  eplusyouthassociation.com.tr) Tj ET');
+          ann.push(pdfLink(38, 25, 195, 39, 'mailto:eplussyouthassociation@gmail.com'));
+          ann.push(pdfLink(200, 25, 330, 39, 'https://eplusyouthassociation.com.tr/'));
+          arr.push(`0.043 0.188 0.137 rg BT /F2 8 Tf 508 29 Td (Page ${n} of 2) Tj ET`);
+        };
+        const drawRows = (arr, ann, sy, rows) => {
+          let y = sy;
+          rows.forEach((r, i) => {
+            const h = 18.5;
+            if (i % 2 === 0) arr.push(`0.945 0.969 0.957 rg 40 ${y - h} 515 ${h} re f`);
+            arr.push(`0.816 0.867 0.839 RG 0.45 w 40 ${y - h} m 555 ${y - h} l S`);
+            arr.push(`0.043 0.188 0.137 rg BT /F2 8.2 Tf 46 ${y - 12} Td (${esc(r[0])}) Tj ET`);
+            arr.push(`${r[2] ? '0.082 0.502 0.239' : '0.094 0.141 0.125'} rg BT /F1 8.2 Tf 190 ${y - 12} Td (${esc(r[1])}) Tj ET`);
+            if (r[2] && ann) ann.push(pdfLink(188, y - h + 2, 548, y - 2, r[2]));
+            y -= h;
+          });
+          return y - 14;
+        };
 
- heading("5. THEMES & METHODOLOGY");
- field("Core Themes:","Green Environment, Circular Economy, AI and Digital Skills, Social Inclusion and Active Citizenship.");
- field("Methodology:","Participatory Non-Formal Education, Outdoor Green Learning and Youthpass.");
- field("Vision:","Connecting Muğla with Europe through youth cooperation, sustainable development and environmental initiatives.");
+        /* ---------------- PAGE 1 ---------------- */
+        p1.push('0.043 0.188 0.137 rg 0 715.89 595.28 126 re f');
+        p1.push('0.851 0.627 0.110 rg 0 712.89 595.28 3 re f');
+        // E+ geometric badge
+        p1.push('0.851 0.627 0.110 rg 40 760 40 40 re f');
+        p1.push('0.043 0.188 0.137 rg BT /F2 17 Tf 49 774 Td (E+) Tj ET');
+        p1.push('1 1 1 rg BT /F2 18 Tf 92 782 Td (PARTNER INFORMATION FORM) Tj ET');
+        p1.push('0.820 0.898 0.863 rg BT /F1 9.4 Tf 92 764 Td (E Plus Youth Association \\(E Plus Genclik Dernegi\\)  |  Mugla, Turkiye) Tj ET');
+        // Flags + Gold OID pill
+        drawFlagsPdf(p1, 488, 788, 16);
+        p1.push('0.851 0.627 0.110 RG 0.9 w 456 756 99 20 re S');
+        p1.push('0.984 0.749 0.141 rg BT /F2 8.4 Tf 469 763 Td (OID: E10449847) Tj ET');
 
- checkPage(40);
- y+=8;
+        let y1 = sectionH(p1, 686, '01. ORGANISATION IDENTITY');
+        y1 = drawRows(p1, a1, y1, [
+          ['Full Legal Name (TR)', 'E Plus Genclik Dernegi'],
+          ['English Name & Acronym', 'E Plus Youth Association (EPYA)'],
+          ['EU Organisation ID (OID)', 'E10449847'],
+          ['Registration Authority', 'Local Government Office, Mugla, Turkiye (Non-Profit Youth NGO)'],
+          ['Official Email', 'eplusyouthassociation@gmail.com', 'mailto:eplusyouthassociation@gmail.com'],
+          ['Official Website', 'https://eplusyouthassociation.com.tr/', 'https://eplusyouthassociation.com.tr/'],
+          ['Instagram', '@e_plus_youth_assiciation', 'https://www.instagram.com/e_plus_youth_assiciation/'],
+          ['Facebook', 'E Plus Youth Association', 'https://www.facebook.com/people/E-Plus-Youth-Association/61596165359805/']
+        ]);
 
- pdf.setFillColor(...green);
- pdf.roundedRect(margin,y,content,27,2,2,"F");
- pdf.setTextColor(255,255,255);
- pdf.setFont("helvetica","bold");
- pdf.setFontSize(11);
- pdf.text("EPYA | E PLUS YOUTH ASSOCIATION",margin+5,y+9);
- pdf.setFont("helvetica","normal");
- pdf.setFontSize(8);
- pdf.text("Muğla, Türkiye | OID: E10449847",margin+5,y+16);
- pdf.text("eplusyouthassociation@gmail.com",margin+5,y+22);
+        y1 = sectionH(p1, y1 - 8, '02. EXECUTIVE PROFILE, MISSION & VISION');
+        p1.push(`0.082 0.502 0.239 RG 1.2 w 296 ${y1 - 68} m 296 ${y1 - 6} l S`);
+        p1.push(`0.043 0.188 0.137 rg BT /F2 8.5 Tf 40 ${y1 - 14} Td (MISSION) Tj ET`);
+        p1.push(`0.16 0.24 0.21 rg BT /F1 8.1 Tf 40 ${y1 - 28} Td (Equip young people with green competencies, responsible) Tj ET`);
+        p1.push(`BT /F1 8.1 Tf 40 ${y1 - 40} Td (digital literacy, intercultural fluency, and civic confidence) Tj ET`);
+        p1.push(`BT /F1 8.1 Tf 40 ${y1 - 52} Td (through non-formal education and Erasmus+ mobility.) Tj ET`);
 
- pdf.save("EPYA_E_Plus_Youth_Association_PIF.pdf");
-}
-</script>
+        p1.push(`0.043 0.188 0.137 rg BT /F2 8.5 Tf 310 ${y1 - 14} Td (VISION) Tj ET`);
+        p1.push(`0.16 0.24 0.21 rg BT /F1 8.1 Tf 310 ${y1 - 28} Td (A connected, inclusive, and climate-resilient Europe where) Tj ET`);
+        p1.push(`BT /F1 8.1 Tf 310 ${y1 - 40} Td (young citizens from coastal and regional communities build) Tj ET`);
+        p1.push(`BT /F1 8.1 Tf 310 ${y1 - 52} Td (sustainable futures as equal partners.) Tj ET`);
+        y1 -= 88;
 
+        y1 = sectionH(p1, y1 - 6, '03. LEGAL REPRESENTATIVE & PRESIDENT');
+        // Vector NA circular monogram
+        p1.push(`0.043 0.188 0.137 rg`);
+        const naPts = [];
+        for (let i = 0; i < 20; i++) {
+          const a = (i / 20) * Math.PI * 2;
+          naPts.push(`${(60 + 20 * Math.cos(a)).toFixed(2)} ${(y1 - 24 + 20 * Math.sin(a)).toFixed(2)} ${i === 0 ? 'm' : 'l'}`);
+        }
+        p1.push(naPts.join(' ') + ' h f');
+        p1.push(`0.984 0.749 0.141 rg BT /F2 12 Tf 51 ${y1 - 28} Td (NA) Tj ET`);
+        p1.push(`0.043 0.188 0.137 rg BT /F2 11.5 Tf 92 ${y1 - 18} Td (Naeem Abbas) Tj ET`);
+        p1.push(`0.318 0.388 0.361 rg BT /F1 8.5 Tf 92 ${y1 - 31} Td (Founder & President  |  Student at Mugla Sitki Kocman University \\(MSKU\\), Mugla) Tj ET`);
+        y1 -= 54;
+
+        y1 = drawRows(p1, null, y1, [
+          ['Charting Success (Erasmus+)', 'Cesme, Izmir, Turkiye  |  15-24 Dec 2025  |  Role: Participant'],
+          ['Erasmus+ Youth Project', 'Antalya, Turkiye  |  3-12 Nov 2025  |  Role: Participant']
+        ]);
+        footer(p1, a1, 1);
+
+        /* ---------------- PAGE 2 ---------------- */
+        p2.push('0.043 0.188 0.137 rg 0 793.89 595.28 48 re f');
+        p2.push('0.851 0.627 0.110 rg 0 791.39 595.28 2.5 re f');
+        p2.push('1 1 1 rg BT /F2 10.5 Tf 40 813 Td (EPYA  |  Strategic Priorities, Tracks & Partnership) Tj ET');
+        drawFlagsPdf(p2, 434, 809, 13);
+        p2.push('0.984 0.749 0.141 rg BT /F2 8 Tf 486 812 Td (OID: E10449847) Tj ET');
+
+        let y2 = sectionH(p2, 760, '04. SIX STRATEGIC FOCUS PILLARS');
+        const pillars = [
+          ['01 Green Infrastructure & Climate Action', 'Eco-friendly urban planning, cycling routes, green campuses.'],
+          ['02 Circular Economy & Sustainable Living', 'Climate literacy, zero-waste habits, coastal stewardship.'],
+          ['03 Sustainable Tourism & Heritage', 'Low-impact regional travel and responsible hospitality.'],
+          ['04 Digital Technology & AI Literacy', 'Digital fluency, ethical AI education, online safety.'],
+          ['05 Social Inclusion & Equal Opportunity', 'Intercultural dialogue, human rights, youth wellbeing.'],
+          ['06 Civic Leadership & Participation', 'Democratic engagement and youth-led community action.']
+        ];
+        pillars.forEach((p, idx) => {
+          const col = idx % 2;
+          const row = Math.floor(idx / 2);
+          const x = col === 0 ? 40 : 308;
+          const py = y2 - row * 38;
+          p2.push(`0.043 0.188 0.137 rg BT /F2 8.4 Tf ${x} ${py - 10} Td (${esc(p[0])}) Tj ET`);
+          p2.push(`0.318 0.388 0.361 rg BT /F1 7.8 Tf ${x} ${py - 22} Td (${esc(p[1])}) Tj ET`);
+          p2.push(`0.816 0.867 0.839 RG 0.5 w ${x} ${py - 29} m ${x + 247} ${py - 29} l S`);
+        });
+        y2 -= 128;
+
+        y2 = sectionH(p2, y2, '05. ERASMUS+ & ESC PROGRAMME TRACKS');
+        // Dark emerald table header row
+        p2.push(`0.043 0.188 0.137 rg 40 ${y2 - 19} 515 19 re f`);
+        p2.push(`1 1 1 rg BT /F2 8.2 Tf 46 ${y2 - 12.5} Td (TRACK CODE) Tj ET`);
+        p2.push(`BT /F2 8.2 Tf 190 ${y2 - 12.5} Td (PROGRAMME ACTION & YOUTH FOCUS) Tj ET`);
+        y2 = drawRows(p2, null, y2 - 19, [
+          ['KA152-YOU', 'Youth Exchanges - short-term intercultural learning (ages 13-30)'],
+          ['KA153-YOU', 'Mobility of Youth Workers - training courses, seminars, study visits'],
+          ['KA210-YOU', 'Small-Scale Partnerships - grassroots 6-24 month collaborations'],
+          ['KA220-YOU', 'Cooperation Partnerships - strategic 12-36 month consortia'],
+          ['ESC', 'European Solidarity Corps - individual & team volunteering (ages 18-30)']
+        ]);
+
+        y2 = sectionH(p2, y2 - 8, '06. WHY PARTNER WITH EPYA');
+        p2.push(`0.16 0.24 0.21 rg BT /F1 8.3 Tf 40 ${y2 - 12} Td (Based in Mugla - where Cittaslow calm living, protected pine forests, and turquoise bays model everyday sustainability -) Tj ET`);
+        p2.push(`BT /F1 8.3 Tf 40 ${y2 - 24} Td (EPYA combines Aegean hospitality with reliable, transparent EU-aligned project governance.) Tj ET`);
+        y2 -= 42;
+        const why = [
+          ['Living Classroom', 'Fethiye, Marmaris & Bodrum coastal models.'],
+          ['Youth Energy', 'Active university & local youth network.'],
+          ['EU Readiness', 'Registered OID E10449847 & clear PIF.']
+        ];
+        why.forEach((w, i) => {
+          const x = 40 + i * 176;
+          p2.push(`0.082 0.502 0.239 RG 1.8 w ${x} ${y2} m ${x + 160} ${y2} l S`);
+          p2.push(`0.043 0.188 0.137 rg BT /F2 8.4 Tf ${x} ${y2 - 14} Td (${esc(w[0])}) Tj ET`);
+          p2.push(`0.318 0.388 0.361 rg BT /F1 7.8 Tf ${x} ${y2 - 26} Td (${esc(w[1])}) Tj ET`);
+        });
+        y2 -= 56;
+
+        // Section 07 Forest Emerald Callout Band with Gold Left Stripe
+        p2.push(`0.043 0.188 0.137 rg 40 ${y2 - 84} 515 84 re f`);
+        p2.push(`0.851 0.627 0.110 rg 40 ${y2 - 84} 4.5 84 re f`);
+        p2.push(`0.984 0.749 0.141 rg BT /F2 9 Tf 58 ${y2 - 19} Td (07. OFFICIAL CHANNELS & PARTNERSHIP CONTACT) Tj ET`);
+        p2.push(`1 1 1 rg BT /F1 8.5 Tf 58 ${y2 - 38} Td (Email:  eplussyouthassociation@gmail.com) Tj ET`);
+        a2.push(pdfLink(56, y2 - 42, 260, y2 - 28, 'mailto:eplussyouthassociation@gmail.com'));
+        p2.push(`0.431 0.906 0.718 rg BT /F1 8.5 Tf 58 ${y2 - 54} Td (Website:  https://eplusyouthassociation.com.tr/) Tj ET`);
+        a2.push(pdfLink(56, y2 - 58, 285, y2 - 44, 'https://eplusyouthassociation.com.tr/'));
+        p2.push(`0.431 0.906 0.718 rg BT /F1 8.5 Tf 312 ${y2 - 38} Td (Instagram:  @e_plus_youth_assiciation) Tj ET`);
+        a2.push(pdfLink(310, y2 - 42, 540, y2 - 28, 'https://www.instagram.com/e_plus_youth_assiciation/'));
+        p2.push(`0.431 0.906 0.718 rg BT /F1 8.5 Tf 312 ${y2 - 54} Td (Facebook:  E Plus Youth Association) Tj ET`);
+        a2.push(pdfLink(310, y2 - 58, 540, y2 - 44, 'https://www.facebook.com/people/E-Plus-Youth-Association/61596165359805/'));
+        p2.push(`0.820 0.898 0.863 rg BT /F1 8 Tf 58 ${y2 - 72} Td (Mugla, Turkiye  |  EU Organisation ID: E10449847  |  No phone numbers published) Tj ET`);
+
+        footer(p2, a2, 2);
+
+        const s1 = p1.join('\n'), s2 = p2.join('\n');
+        const enc = new TextEncoder();
+        const len = str => enc.encode(str).length;
+        const objs = [
+          '1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj',
+          '2 0 obj << /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 >> endobj',
+          `3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Annots [${a1.join(' ')}] /Contents 7 0 R >> endobj`,
+          `4 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Annots [${a2.join(' ')}] /Contents 8 0 R >> endobj`,
+          '5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj',
+          '6 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj',
+          `7 0 obj << /Length ${len(s1)} >> stream\n${s1}\nendstream endobj`,
+          `8 0 obj << /Length ${len(s2)} >> stream\n${s2}\nendstream endobj`
+        ];
+        let pdf = '%PDF-1.4\n';
+        const offsets = [0];
+        for (const o of objs) { offsets.push(len(pdf)); pdf += o + '\n'; }
+        const xref = len(pdf);
+        pdf += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n`;
+        for (let i = 1; i < offsets.length; i++) pdf += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+        pdf += `trailer << /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;
+        return new Blob([pdf], { type: 'application/pdf' });
+      }
+
+      document.querySelectorAll('[data-download-pif]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          try {
+            const blob = generatePIFPdf();
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'EPYA_PIF_2026.pdf';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1200);
+            showToast('EPYA_PIF_2026.pdf downloaded!');
+          } catch (_) {
+            showToast('Could not generate PDF.');
+          }
+        });
+      });
+
+      // Initialize current route on load
+      navigate((window.location.hash || '#home').replace('#', ''));
+    })();
+  </script>
 </body>
 </html>
